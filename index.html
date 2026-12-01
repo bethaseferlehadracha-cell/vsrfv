@@ -6876,7 +6876,7 @@ function renderTopic(dimKey,topics,ti,getter,onScore,onNA,scope){
   const t=topics[ti];
   const st=topicState(scope,dimKey,ti), na=!!st;
   let done=0,tot=0;
-  t.crits.forEach((c,ci)=>{ if(c.w==null)return; if(K_FILTER&&!K_FILTER(ti,ci))return; tot++; const cell=getter(ti,ci); if(cell&&cell.score!=null)done++; });
+  t.crits.forEach((c,ci)=>{ if(c.w==null)return; if(K_FILTER&&!K_FILTER(ti,ci))return; const cell=getter(ti,ci); if(cellState(cell))return; tot++; if(cell&&cell.opt!=null)done++; });
   const ts=(t.scored&&!na)? topicScore(t,(ci)=>getter(ti,ci)) : null;
   const b=band(ts);
   const open = t._open?'open':'';
@@ -7187,6 +7187,7 @@ function fwReportHTML(scope){
     <div class="kv"><b>היחידה שנסקרה:</b><span>${esc(m.unit)||'—'}</span></div>
     <div class="kv"><b>${isG?'הנושא שנבדק':'המסגרת שנבדקה'}:</b><span>${esc(name)}${f&&f.kind?' ('+esc(f.kind)+')':''}</span></div>
     <div class="kv"><b>נבדקה ע"י:</b><span>${who?esc(who):'לא הוקצה'}</span></div>
+    ${kInfoRow(scope)}
     <div class="kv"><b>מפקד הביקורת:</b><span>${esc(cmdLine)||'—'}</span></div>
     <p style="margin-top:8px"><b style="color:var(--olive-d)">שיטת הביקורת:</b> ${isG?(esc(m.methodBrigade)||'בחינת קיום נהלי הדרכה לכלל הגדודים והענפים, בשיחות עם מפקד ביה"ס, מג"ד/רע"ן ומפקדת גפ"ה.'):(esc(m.methodFramework)||'בחינת המסגרת בשיחות עם בעלי התפקידים: מג"ד/רע"ן, ממ"ג/מ"פ, מ"מים/מ"כים וחניכים.')}</p>
   </div>
@@ -7490,6 +7491,109 @@ async function kDlPdf(){
 .kpdf-paper .ks-col{margin-bottom:14px}
 @media print{.rp-list,.rp-ed,.k-banner{display:none!important}}
 @media(min-width:901px){.kdl-back{align-items:center}}`; document.head.appendChild(st); })();
+
+
+/* ============ מסכי פתיחה לבקר: הנחיות · שיחת פתיחה · פרטי המפקד · קריטריונים (1.12.2026) ============
+   פרטי המפקד נשמרים בענן ב-report.in_<fwId> / report.in_gph = {name, tenure}.
+   השלב הנוכחי נשמר במכשיר: בכניסה הראשונה לענף מתחילים משלב 1, ובכניסות הבאות ישר לקריטריונים. */
+const K_STEPS=['הנחיות','שיחת פתיחה','פרטי מג"ד / מ"פ / מד"ר ממ"ג / קה"ד','קריטריונים'];
+const K_STEP={};
+function kIntroKey(scope){ return 'kIntro|'+(kMe()||'x')+'|'+(KA.ws&&KA.ws.id||'')+'|'+scope; }
+function kStep(scope){
+  if(K_STEP[scope]==null){ let seen=false; try{ seen=!!localStorage.getItem(kIntroKey(scope)); }catch(e){} K_STEP[scope]=seen?4:1; }
+  return K_STEP[scope]; }
+function kGoStep(scope,n){ K_STEP[scope]=n;
+  if(n===4){ try{ localStorage.setItem(kIntroKey(scope),'1'); }catch(e){} }
+  render(); window.scrollTo(0,0); }
+function kInfo(scope){ const v=S.report['in_'+scope]; return {name:(v&&v.name)||'', tenure:(v&&v.tenure)||''}; }
+function kInfoSet(scope,key,val){
+  if(!kCanScope(scope)){ kRO(); render(); return; }
+  const o=kInfo(scope); o[key]=val; S.report['in_'+scope]=o; save(); }
+function kInfoRow(scope){ const o=kInfo(scope); if(!o.name&&!o.tenure) return '';
+  return `<div class="kv"><b>מג"ד / מ"פ / מד"ר ממ"ג / קה"ד:</b><span>${esc(o.name)||'—'}${o.tenure?' · בתפקיד '+esc(o.tenure):''}</span></div>`; }
+(function(){ const _ok=kRepKeyOK;
+  kRepKeyOK=function(k){ k=String(k); if(k.indexOf('in_')===0) return kCanScope(k.slice(3)); return _ok(k); }; })();
+
+function kStepperHTML(scope){ const cur=kStep(scope);
+  return `<div class="kst-bar">${K_STEPS.map((t,i)=>{ const n=i+1, st=n===cur?'on':n<cur?'done':'';
+    return `<button class="kst ${st}" onclick="kGoStep('${scope}',${n})"><span class="kst-n">${n<cur?'✓':n}</span><span class="kst-t">${t}</span></button>${n<4?'<i class="kst-ln"></i>':''}`; }).join('')}</div>`; }
+function kIntroHTML(scope){
+  const step=kStep(scope), isG=scope==='gph';
+  const f=isG?null:S.frameworks.find(x=>x.id===scope);
+  const where=isG?'ניהול הדרכה חטיבתי גפ"ה':(f&&f.label||'המסגרת');
+  const ar='<path d="M19 12H5M12 19l-7-7 7-7"/>', al='<path d="M19 12H5M12 5l-7 7 7 7"/>';
+  const back = step>1 ? `<button class="btn btn-ghost" onclick="kGoStep('${scope}',${step-1})">${svg(al)}${K_STEPS[step-2]}</button>` : '';
+  const next = `<button class="btn ${step===3?'btn-gold':'btn-primary'}" onclick="kGoStep('${scope}',${step+1})">${step===3?'התחלת הקריטריונים':'הבא: '+K_STEPS[step]}${svg(ar)}</button>`;
+  let body='';
+  if(step===1) body=`
+    <h2 class="kin-h">בקר יקר!</h2>
+    <div class="kin-warn">${svg('<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>')}
+      <p><b>לתשומת ליבכם: אם אתם שני בקרים על אותה יחידה, יש לבצע תיאום ביניכם, מכיוון שמי שממלא אחרון את השאלות דורס את התשובות הקודמות.</b></p></div>
+    <div class="kin-goal"><b>מטרת יום ההכנה לביקורת:</b> להיות ממוקדים בביקורת ולהגיע ליחידה עם הפערים הקיימים, לבדיקה מול הגורמים הרלוונטיים הנבדקים.</div>
+    <ol class="kin-list">
+      <li>מטרת ההכנה לביקורת היא לעבור על חומרים מהיחידה ולהבין מה קיים ומה לא קיים, על פי "יסודות מנצחים" ועל פי מה שאנחנו בודקים בביקורת.</li>
+      <li>עליך לעבור על כל ממדי ההדרכה ולמלא את הסעיפים הקיימים על פי החומרים שהוכנו לביקורת. אם ישנו נושא שאינו קיים, לא לסמן אף תשובה.</li>
+      <li>אם חסרים חומרים, יש לעדכן את רמ"ד ביקורות ולבדוק אותם לפני ההגעה לביקורת.</li>
+      <li>ביום ההכנה, בהתאם למה שמילאת בשאלון, תקבל הכוונה מה חסר בכל אחד מממדי ההדרכה, וזו תהיה נקודת הפתיחה שלך לתחילת הביקורת.</li>
+    </ol>`;
+  else if(step===2) body=`
+    <h2 class="kin-h">בקר יקר!</h2>
+    <p class="kin-sub">להלן דגשים לשיחת פתיחה:</p>
+    <ol class="kin-list">
+      <li>יש להציג את הבקרים: שמם ותפקידם.</li>
+      <li>יש להציג את משתתפי היחידה: שם, תפקיד ומשך בתפקיד.</li>
+      <li>יש להציג את מטרת הביקורת.</li>
+      <li>אם הייתה ביקורת בשנה שעברה, יש להתייחס לנושא זה.</li>
+      <li>עליך לצאת מהשיחה אחרי שעברת על כל הנושאים הנדרשים מול הגורם שאיתו ישבת. חריגה מנושאים אלו אינה רלוונטית ופוגעת במטרת הביקורת.</li>
+    </ol>`;
+  else { const o=kInfo(scope), can=kCanScope(scope), ro=can?'':'readonly';
+    body=`
+    <h2 class="kin-h">פרטי מג"ד / מ"פ / מד"ר ממ"ג / קה"ד</h2>
+    <p class="kin-sub">${esc(where)} · ממלאים לפני תחילת השאלות. הפרטים נשמרים אצל כל הבקרים של ${isG?'הגפ"ה':'המסגרת'} ומופיעים בדו"ח.</p>
+    <div class="kin-form">
+      <label><span>שם מלא</span><input id="kin_name_${scope}" ${ro} value="${esc(o.name)}" placeholder="דרגה, שם פרטי ושם משפחה" oninput="kInfoSet('${scope}','name',this.value)"></label>
+      <label><span>כמה זמן בתפקיד</span><input id="kin_ten_${scope}" ${ro} value="${esc(o.tenure)}" placeholder="למשל: 8 חודשים" oninput="kInfoSet('${scope}','tenure',this.value)"></label>
+    </div>
+    ${can?'':'<p class="muted" style="font-size:13px;margin-top:10px">צפייה בלבד. רק הבקרים של הענף יכולים למלא.</p>'}`; }
+  return `<div class="card kin-card">${body}</div><div class="flow-foot">${back}<div class="spacer"></div>${next}</div>`; }
+
+(function(){
+  const _vf=viewFw, _vb=viewBrigade;
+  viewFw=function(v){ _vf(v);
+    const scope=S.ui.activeFw, tabs=v.querySelector('.fw-tabs'); if(!tabs) return;
+    if(kStep(scope)<4){ while(tabs.nextSibling) tabs.nextSibling.remove(); tabs.insertAdjacentHTML('afterend', kStepperHTML(scope)+kIntroHTML(scope)); }
+    else tabs.insertAdjacentHTML('afterend', kStepperHTML(scope)); };
+  viewBrigade=function(v){ _vb(v);
+    if(kStep('gph')<4) v.innerHTML=kStepperHTML('gph')+kIntroHTML('gph');
+    else v.insertAdjacentHTML('afterbegin', kStepperHTML('gph')); };
+})();
+
+(function(){ const st=document.createElement('style'); st.textContent=`
+.kst-bar{display:flex;align-items:center;gap:6px;margin:0 0 16px;padding:10px 12px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius-s);overflow-x:auto}
+.kst{display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:30px;white-space:nowrap;color:var(--muted);font-weight:600;font-size:13.5px}
+.kst:hover{background:var(--blue-50)}
+.kst-n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--paper-2);color:var(--muted);flex:none}
+.kst.on{color:var(--ink);background:var(--blue-100)}
+.kst.on .kst-n{background:var(--blue-600);color:#fff}
+.kst.done .kst-n{background:var(--teal-100);color:var(--teal-700)}
+.kst-ln{flex:1;min-width:14px;height:2px;background:var(--line);border-radius:2px}
+.kin-card{padding:26px 26px 22px;margin-bottom:6px}
+.kin-h{font-size:22px;font-weight:800;color:var(--ink);margin-bottom:12px}
+.kin-sub{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.kin-warn{display:flex;gap:12px;align-items:flex-start;background:var(--neg-100);border:1px solid #e7c3c8;color:var(--neg-600);border-radius:var(--radius-s);padding:14px 16px;margin-bottom:14px;line-height:1.6}
+.kin-warn svg{width:22px;height:22px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kin-goal{background:var(--blue-50);border-inline-start:4px solid var(--blue-600);border-radius:8px;padding:12px 14px;margin-bottom:14px;line-height:1.65}
+.kin-goal b{color:var(--blue-700)}
+.kin-list{padding-inline-start:0;list-style:none;counter-reset:k;display:flex;flex-direction:column;gap:10px}
+.kin-list li{counter-increment:k;display:flex;gap:12px;line-height:1.65;font-size:15px}
+.kin-list li::before{content:counter(k);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px}
+.kin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px}
+.kin-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.kin-form input{border:1px solid var(--line2);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--white);font-weight:400}
+.kin-form input:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.kin-form input[readonly]{background:var(--paper-2)}
+@media(max-width:700px){.kin-form{grid-template-columns:1fr}.kst-t{display:none}.kst.on .kst-t{display:inline}.kin-card{padding:20px 16px}}
+`; document.head.appendChild(st); })();
 
 kBoot();
 
