@@ -4505,7 +4505,7 @@ function refreshTopic(dimKey,ti){
 }
 
 /* ============ DASHBOARD ============ */
-function viewDash(v){
+function viewDashDim(v){
   const ov=overallScore(), b=band(ov);
   const kpi=(label,val,feature)=>{ const bb=band(val);
     return `<div class="card kpi ${feature?'feature':''}"><div class="lbl">${label}</div>
@@ -4665,7 +4665,7 @@ function findingsBlockHTML(txt){
   if(groupsOpen) html+='</div>';
   return html;
 }
-function reportHTML(){
+function reportHTMLDim(){
   const m=S.meta, c=m.commander;
   const ov=overallScore(),ob=band(ov);
   const cmdLine = [c.rank,c.name].filter(Boolean).join(' ')+(c.role?' — '+c.role:'');
@@ -4682,7 +4682,7 @@ function reportHTML(){
     return `<li><b>${esc(f.label||'מסגרת')}</b> (${esc(f.kind)}) — נבדקה ע"י: ${ins?esc(ins):'לא הוקצה'}</li>`;}).join('');
   const dirs=S.report.directives.filter(d=>d.trim());
   // section 5 findings tables
-  const findTables = S.frameworks.map(f=>frameworkFindings(f)).join('');
+  const findTables = S.frameworks.map(f=>frameworkFindingsDim(f)).join('');
   return `
   <div class="doc-class">— בלמ"ס —</div>
   <div class="doc-title"><h1>דו"ח סיכום ביקורת הדרכה${m.unit?' — '+esc(m.unit):''}</h1>
@@ -4729,7 +4729,7 @@ function reportHTML(){
 
   <div class="rsec">
     <div class="rsec-h"><span class="n">5</span><h3>ממצאים מרכזיים בתחום ההדרכה</h3></div>
-    ${brigadeFindings()}
+    ${brigadeFindingsDim()}
     ${findTables||'<p class="muted">לא הוזנו ממצאים ברמת המסגרות.</p>'}
   </div>`;
 }
@@ -4751,7 +4751,7 @@ function findingsTable(dimKey,topics,getter){
   return `<table class="rtable"><thead><tr><th style="width:34%">נושא / תת-נושא</th>
     <th>התשובה שנבחרה</th><th style="width:9%" class="c">ציון</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
-function brigadeFindings(){
+function brigadeFindingsDim(){
   if(!S.gphEnabled) return '';
   const tbl=findingsTable('gph',DATA.gph,gphCell);
   if(!tbl) return '';
@@ -6250,7 +6250,7 @@ function findingsTable(dimKey,topics,getter){
   return `<table class="rtable"><thead><tr><th style="width:34%">נושא / תת-נושא</th>
     <th>התשובה שנבחרה</th><th style="width:9%" class="c">ציון</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
-function frameworkFindings(f){
+function frameworkFindingsDim(f){
   const parts=FW_DIMS.map(d=>{
     const g=(ti,ci)=>fwCell(f.id,d,ti,ci); f._g=g;
     const tbl=findingsTable(d,DATA[d],g); delete f._g;
@@ -6265,14 +6265,14 @@ function frameworkFindings(f){
 
 /* ---------- שאלות שלא נענו (מסך העיבוד) ---------- */
 const UQ_OPEN={};
-function unansweredList(){
+function unansweredListDim(){
   const out=[];
   const scan=(scope,dim,getter)=>{ (DATA[dim]||[]).forEach((t,ti)=>{ if(isTopicNA(scope,dim,ti)) return;
     t.crits.forEach((c,ci)=>{ if(c.w==null) return; if(cellAnswered(getter(ti,ci))) return; out.push({scope,dim,ti,ci}); }); }); };
   if(S.gphEnabled) scan('gph','gph',gphCell);
   S.frameworks.forEach(f=>FW_DIMS.forEach(d=>scan(f.id,d,(a,b)=>fwCell(f.id,d,a,b))));
   return out; }
-function uqHTML(){
+function uqHTMLDim(){
   const list=unansweredList();
   if(!list.length) return `<div class="uq ok" id="uqbox"><div class="uq-h">${kic('check')}<div><b>כל השאלות נענו</b><span>בכל המסגרות והממדים נבחרה תשובה או סימון "לא רלוונטי" / "לא נבדק".</span></div></div></div>`;
   const groups=[]; const gi={};
@@ -6547,7 +6547,7 @@ function kRefreshRoleBar(dim){
 }
 
 /* ============ מסך ביקורת מסגרות — לשוניות בעלי תפקידים ============ */
-function viewFw(v){
+function viewFwRole(v){
   if(!S.ui.activeFw||!S.frameworks.find(f=>f.id===S.ui.activeFw)) S.ui.activeFw=S.frameworks[0].id;
   const fwId=S.ui.activeFw; const role=kCurRole('fw'); S.ui.role=role;
   const tabs=S.frameworks.map(f=>{ const pr=kFwProg(f.id);
@@ -6572,7 +6572,7 @@ function viewFw(v){
 function kGphProgHTML(p){ return `<span>נענו ${p.done} מתוך ${p.tot} שאלות</span>
   <span style="flex:1;height:7px;background:var(--bg2);border-radius:10px;overflow:hidden;max-width:240px"><span style="display:block;height:100%;width:${p.pct}%;background:linear-gradient(90deg,var(--olive-l),var(--olive))"></span></span>
   <span>${p.pct}%</span>`; }
-function viewBrigade(v){
+function viewBrigadeRole(v){
   const role=kCurRole('gph'); S.ui.grole=role;
   const p=kGphProg();
   const idx=GPH_ROLES.indexOf(role), last=GPH_ROLES.length-1;
@@ -6649,7 +6649,7 @@ function kConflictHTML(){
     <span>בעלי תפקידים ענו אחרת על אותה שאלה. בוחרים איזו תשובה נכנסת לציון ולדו"ח. עד הבחירה השאלה לא נכנסת לציון. לחיצה נוספת על התשובה שנבחרה מבטלת את הבחירה.</span></div></div>${body}</div>`; }
 
 /* ============ שאלות שלא נענו — לפי בעל תפקיד ============ */
-function unansweredList(){
+function unansweredListRole(){
   const out=[];
   const scan=(kind,fid,role)=>{ const scope=kind==='gph'?'gph':fid;
     kRoleDims(kind,role).forEach(d=>DATA[d].forEach((t,ti)=>{ if(isTopicNA(scope,d,ti)) return;
@@ -6658,7 +6658,7 @@ function unansweredList(){
   if(S.gphEnabled) GPH_ROLES.forEach(r=>scan('gph',null,r));
   S.frameworks.forEach(f=>FW_ROLES.forEach(r=>scan('fw',f.id,r)));
   return out; }
-function uqHTML(){
+function uqHTMLRole(){
   const list=unansweredList();
   if(!list.length) return `<div class="uq ok" id="uqbox"><div class="uq-h">${kic('check')}<div><b>כל השאלות נענו</b><span>כל בעלי התפקידים, בכל המסגרות: נבחרה תשובה או סימון "לא רלוונטי" / "לא נבדק".</span></div></div></div>`;
   const groups=[]; const gi={};
@@ -6939,7 +6939,7 @@ function renderTopic(dimKey,topics,ti,getter,onScore,onNA,scope){
     </div>
     <div class="score-row">${optsHTML}</div>
   </div>`;
-}function viewDash(v){
+}function viewDashRole(v){
   const ov=overallScore(), b=band(ov);
   const kpi=(label,val,feature)=>{ const bb=band(val);
     return `<div class="card kpi ${feature?'feature':''}"><div class="lbl">${label}</div>
@@ -7027,7 +7027,7 @@ function renderTopic(dimKey,topics,ti,getter,onScore,onNA,scope){
     <div class="spacer"></div>
     <button class="btn btn-gold" onclick="go('report')">${svg(ICONS.report)}הפקת דו"ח הסיכום</button>
   </div>`;
-}function reportHTML(){
+}function reportHTMLRole(){
   const m=S.meta, c=m.commander;
   const ov=overallScore(),ob=band(ov);
   const cmdLine = [c.rank,c.name].filter(Boolean).join(' ')+(c.role?' — '+c.role:'');
@@ -7173,8 +7173,11 @@ function fwReportHTML(scope){
   const who=isG?kGphLabels(S):kFwLabels(f);
   const o=fx(scope); const dirs=o.directives.filter(d=>d.trim());
   const cmdLine=[c.rank,c.name].filter(Boolean).join(' ')+(c.role?' — '+c.role:'');
-  const roles=isG?GPH_ROLES:FW_ROLES, kind=isG?'gph':'fw';
-  const rTbl=`<table class="rtable"><thead><tr><th>בעל תפקיד</th><th class="c">ציון</th></tr></thead><tbody>
+  const roles=isG?GPH_ROLES:FW_ROLES, kind=isG?'gph':'fw', dimM=K_MODE()==='dim';
+  const dTbl=isG?'':`<table class="rtable"><thead><tr><th>ממד הדרכה</th><th class="c">ציון</th></tr></thead><tbody>
+    ${FW_DIMS.map(d=>{ const ds=fwDimScore(f.id,d); return `<tr><td>${DIM_META[d].label}</td><td class="c scorecell">${ds==null?'—':Math.round(ds)}</td></tr>`; }).join('')}
+    <tr style="background:var(--olive-soft);font-weight:800"><td><b>ציון המסגרת</b></td><td class="c">${fmt(s)}${b.t!=='—'?' · '+b.t:''}</td></tr></tbody></table>`;
+  const rTbl=dimM?dTbl:`<table class="rtable"><thead><tr><th>בעל תפקיד</th><th class="c">ציון</th></tr></thead><tbody>
     ${roles.map(r=>{ const rs=kRoleScore(kind,isG?null:f.id,r); return `<tr><td>${esc(kRoleLbl(kind,r))}</td><td class="c scorecell">${rs==null?'—':Math.round(rs)}</td></tr>`; }).join('')}
     <tr style="background:var(--olive-soft);font-weight:800"><td><b>ציון ${isG?'הגפ"ה':'המסגרת'}</b></td><td class="c">${fmt(s)}${b.t!=='—'?' · '+b.t:''}</td></tr></tbody></table>`;
   return `
@@ -7196,7 +7199,7 @@ function fwReportHTML(scope){
     ${o.summary.trim()?`<p style="white-space:pre-line;margin-bottom:10px">${esc(o.summary)}</p>`:''}
     <p>ציון ${isG?'ניהול ההדרכה החטיבתי':'המסגרת'}: <b style="font-size:18px" class="${b.c}">${fmt(s)}</b> / 100 — ${b.t}.</p>
     ${rTbl}
-    <p class="muted" style="font-size:12px;margin-top:6px">ציון בעל תפקיד מחושב מהתשובות שלו. ציון ${isG?'הגפ"ה':'המסגרת'} מחושב מהתשובה הסופית לכל שאלה.</p>
+    ${dimM?'':`<p class="muted" style="font-size:12px;margin-top:6px">ציון בעל תפקיד מחושב מהתשובות שלו. ציון ${isG?'הגפ"ה':'המסגרת'} מחושב מהתשובה הסופית לכל שאלה.</p>`}
   </div>
   <div class="rsec">
     <div class="rsec-h"><span class="n">3</span><h3>הנחיות לטיפול</h3></div>
@@ -7209,8 +7212,8 @@ function fwReportHTML(scope){
     ${o.improve.trim()?`<p style="margin-top:14px"><b style="color:var(--olive-d)">מאפייני פעילות הראויים לשיפור:</b></p>${findingsBlockHTML(o.improve)}`:''}
   </div>
   <div class="rsec">
-    <div class="rsec-h"><span class="n">5</span><h3>פירוט לפי בעלי תפקידים</h3></div>
-    ${(isG?brigadeFindings():frameworkFindings(f))||'<p class="muted">טרם הוזנו תשובות.</p>'}
+    <div class="rsec-h"><span class="n">5</span><h3>${dimM?(isG?'פירוט השאלות':'פירוט לפי ממדי ההדרכה'):'פירוט לפי בעלי תפקידים'}</h3></div>
+    ${(dimM?(isG?brigadeFindingsDim():frameworkFindingsDim(f)):(isG?brigadeFindings():frameworkFindings(f)))||'<p class="muted">טרם הוזנו תשובות.</p>'}
   </div>`; }
 
 /* ---- מסך הדו"ח ---- */
@@ -7496,7 +7499,7 @@ async function kDlPdf(){
 /* ============ מסכי פתיחה לבקר: הנחיות · שיחת פתיחה · פרטי המפקד · קריטריונים (1.12.2026) ============
    פרטי המפקד נשמרים בענן ב-report.in_<fwId> / report.in_gph = {name, tenure}.
    השלב הנוכחי נשמר במכשיר: בכניסה הראשונה לענף מתחילים משלב 1, ובכניסות הבאות ישר לקריטריונים. */
-const K_STEPS=['הנחיות','שיחת פתיחה','פרטי מג"ד / מ"פ / מד"ר ממ"ג / קה"ד','קריטריונים'];
+const K_STEPS=['הנחיות','שיחת פתיחה','פרטי המרואיין','קריטריונים'];
 const K_STEP={};
 function kIntroKey(scope){ return 'kIntro|'+(kMe()||'x')+'|'+(KA.ws&&KA.ws.id||'')+'|'+scope; }
 function kStep(scope){
@@ -7505,12 +7508,17 @@ function kStep(scope){
 function kGoStep(scope,n){ K_STEP[scope]=n;
   if(n===4){ try{ localStorage.setItem(kIntroKey(scope),'1'); }catch(e){} }
   render(); window.scrollTo(0,0); }
-function kInfo(scope){ const v=S.report['in_'+scope]; return {name:(v&&v.name)||'', tenure:(v&&v.tenure)||''}; }
-function kInfoSet(scope,key,val){
-  if(!kCanScope(scope)){ kRO(); render(); return; }
-  const o=kInfo(scope); o[key]=val; S.report['in_'+scope]=o; save(); }
-function kInfoRow(scope){ const o=kInfo(scope); if(!o.name&&!o.tenure) return '';
-  return `<div class="kv"><b>מג"ד / מ"פ / מד"ר ממ"ג / קה"ד:</b><span>${esc(o.name)||'—'}${o.tenure?' · בתפקיד '+esc(o.tenure):''}</span></div>`; }
+const K_IV_BLANK=()=>({name:'',role:'',tenure:''});
+function kInfoList(scope){ const v=S.report['in_'+scope];
+  if(v&&Array.isArray(v.list)) return v.list.map(x=>Object.assign(K_IV_BLANK(),x));
+  if(v&&(v.name||v.tenure)) return [{name:v.name||'',role:'',tenure:v.tenure||''}];
+  return []; }
+function kInfoPut(scope,list){ if(!kCanScope(scope)){ kRO(); render(); return false; } S.report['in_'+scope]={list}; save(); return true; }
+function kInfoSetRow(scope,i,key,val){ const l=kInfoList(scope); while(l.length<=i) l.push(K_IV_BLANK()); l[i][key]=val; kInfoPut(scope,l); }
+function kInfoAdd(scope){ const l=kInfoList(scope); if(!l.length) l.push(K_IV_BLANK()); l.push(K_IV_BLANK()); if(kInfoPut(scope,l)){ render(); setTimeout(()=>{ const e=document.getElementById('kin_n_'+scope+'_'+(l.length-1)); if(e) e.focus(); },30); } }
+function kInfoDel(scope,i){ const l=kInfoList(scope); l.splice(i,1); if(kInfoPut(scope,l)) render(); }
+function kInfoRow(scope){ const l=kInfoList(scope).filter(x=>x.name||x.role||x.tenure); if(!l.length) return '';
+  return l.map((x,i)=>`<div class="kv"><b>${i?'':(l.length>1?'המרואיינים:':'המרואיין:')}</b><span>${[esc(x.name),esc(x.role),x.tenure?'בתפקיד '+esc(x.tenure):''].filter(Boolean).join(' · ')}</span></div>`).join(''); }
 (function(){ const _ok=kRepKeyOK;
   kRepKeyOK=function(k){ k=String(k); if(k.indexOf('in_')===0) return kCanScope(k.slice(3)); return _ok(k); }; })();
 
@@ -7546,15 +7554,20 @@ function kIntroHTML(scope){
       <li>אם הייתה ביקורת בשנה שעברה, יש להתייחס לנושא זה.</li>
       <li>עליך לצאת מהשיחה אחרי שעברת על כל הנושאים הנדרשים מול הגורם שאיתו ישבת. חריגה מנושאים אלו אינה רלוונטית ופוגעת במטרת הביקורת.</li>
     </ol>`;
-  else { const o=kInfo(scope), can=kCanScope(scope), ro=can?'':'readonly';
+  else { const can=kCanScope(scope), ro=can?'':'readonly';
+    const l=kInfoList(scope); const rows=l.length?l:[K_IV_BLANK()];
     body=`
-    <h2 class="kin-h">פרטי מג"ד / מ"פ / מד"ר ממ"ג / קה"ד</h2>
-    <p class="kin-sub">${esc(where)} · ממלאים לפני תחילת השאלות. הפרטים נשמרים אצל כל הבקרים של ${isG?'הגפ"ה':'המסגרת'} ומופיעים בדו"ח.</p>
-    <div class="kin-form">
-      <label><span>שם מלא</span><input id="kin_name_${scope}" ${ro} value="${esc(o.name)}" placeholder="דרגה, שם פרטי ושם משפחה" oninput="kInfoSet('${scope}','name',this.value)"></label>
-      <label><span>כמה זמן בתפקיד</span><input id="kin_ten_${scope}" ${ro} value="${esc(o.tenure)}" placeholder="למשל: 8 חודשים" oninput="kInfoSet('${scope}','tenure',this.value)"></label>
-    </div>
-    ${can?'':'<p class="muted" style="font-size:13px;margin-top:10px">צפייה בלבד. רק הבקרים של הענף יכולים למלא.</p>'}`; }
+    <h2 class="kin-h">פרטי המרואיין</h2>
+    <p class="kin-sub">${esc(where)} · ממלאים לפני תחילת השאלות. אפשר להוסיף כמה מרואיינים. הפרטים נשמרים אצל כל הבקרים של ${isG?'הגפ"ה':'המסגרת'} ומופיעים בדו"ח.</p>
+    <datalist id="kin_roles"><option value='מג"ד'><option value='מ"פ'><option value='מד"ר ממ"ג'><option value='קה"ד'></datalist>
+    <div class="kin-rows">${rows.map((x,i)=>`
+      <div class="kin-row"><span class="kin-i">${i+1}</span>
+        <label><span>שם מלא</span><input id="kin_n_${scope}_${i}" ${ro} value="${kesc(x.name)}" placeholder="דרגה, שם פרטי ושם משפחה" oninput="kInfoSetRow('${scope}',${i},'name',this.value)"></label>
+        <label><span>תפקיד</span><input id="kin_r_${scope}_${i}" ${ro} list="kin_roles" value="${kesc(x.role)}" placeholder='למשל: מ"פ' oninput="kInfoSetRow('${scope}',${i},'role',this.value)"></label>
+        <label><span>כמה זמן בתפקיד</span><input id="kin_t_${scope}_${i}" ${ro} value="${kesc(x.tenure)}" placeholder="למשל: 8 חודשים" oninput="kInfoSetRow('${scope}',${i},'tenure',this.value)"></label>
+        ${can&&rows.length>1?`<button class="kin-del" title="מחיקת המרואיין" onclick="kInfoDel('${scope}',${i})">${svg('<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m-9 0v14a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V6"/>')}</button>`:'<span class="kin-del-sp"></span>'}
+      </div>`).join('')}</div>
+    ${can?`<button class="btn btn-ghost btn-sm kin-add" onclick="kInfoAdd('${scope}')">${svg('<path d="M12 5v14M5 12h14"/>')}הוספת מרואיין</button>`:'<p class="muted" style="font-size:13px;margin-top:10px">צפייה בלבד. רק הבקרים של הענף יכולים למלא.</p>'}`; }
   return `<div class="card kin-card">${body}</div><div class="flow-foot">${back}<div class="spacer"></div>${next}</div>`; }
 
 (function(){
@@ -7562,10 +7575,10 @@ function kIntroHTML(scope){
   viewFw=function(v){ _vf(v);
     const scope=S.ui.activeFw, tabs=v.querySelector('.fw-tabs'); if(!tabs) return;
     if(kStep(scope)<4){ while(tabs.nextSibling) tabs.nextSibling.remove(); tabs.insertAdjacentHTML('afterend', kStepperHTML(scope)+kIntroHTML(scope)); }
-    else tabs.insertAdjacentHTML('afterend', kStepperHTML(scope)); };
+    else tabs.insertAdjacentHTML('afterend', kStepperHTML(scope)+kModeHTML()); };
   viewBrigade=function(v){ _vb(v);
     if(kStep('gph')<4) v.innerHTML=kStepperHTML('gph')+kIntroHTML('gph');
-    else v.insertAdjacentHTML('afterbegin', kStepperHTML('gph')); };
+    else v.insertAdjacentHTML('afterbegin', kStepperHTML('gph')+kModeHTML()); };
 })();
 
 (function(){ const st=document.createElement('style'); st.textContent=`
@@ -7587,12 +7600,161 @@ function kIntroHTML(scope){
 .kin-list{padding-inline-start:0;list-style:none;counter-reset:k;display:flex;flex-direction:column;gap:10px}
 .kin-list li{counter-increment:k;display:flex;gap:12px;line-height:1.65;font-size:15px}
 .kin-list li::before{content:counter(k);flex:none;width:26px;height:26px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);display:grid;place-items:center;font-weight:800;font-size:13px;margin-top:1px}
-.kin-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px}
-.kin-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px;color:var(--ink2)}
-.kin-form input{border:1px solid var(--line2);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--white);font-weight:400}
-.kin-form input:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
-.kin-form input[readonly]{background:var(--paper-2)}
-@media(max-width:700px){.kin-form{grid-template-columns:1fr}.kst-t{display:none}.kst.on .kst-t{display:inline}.kin-card{padding:20px 16px}}
+.kin-rows{display:flex;flex-direction:column;gap:12px}
+.kin-row{display:grid;grid-template-columns:28px 1.4fr 1fr 1fr 36px;gap:12px;align-items:end;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+.kin-i{width:26px;height:26px;border-radius:50%;background:var(--blue-100);color:var(--blue-700);display:grid;place-items:center;font-weight:800;font-size:13px;margin-bottom:8px}
+.kin-del{width:36px;height:40px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+.kin-del:hover{background:var(--neg-100);color:var(--neg-600)}
+.kin-del svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kin-add{margin-top:12px}
+.kin-row label,.kin-form label{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.kin-row input,.kin-form input{border:1px solid var(--line2);border-radius:10px;padding:11px 12px;font-size:15px;background:var(--white);font-weight:400}
+.kin-row input:focus,.kin-form input:focus{outline:none;border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100)}
+.kin-row input[readonly],.kin-form input[readonly]{background:var(--paper-2)}
+@media(max-width:700px){.kin-row{grid-template-columns:1fr;gap:10px;position:relative;padding-top:40px}.kin-i{position:absolute;top:10px;right:12px;margin:0}.kin-del{position:absolute;top:4px;left:6px}.kin-del-sp{display:none}.kst-bar{flex-wrap:wrap;gap:6px 4px}.kst-ln{display:none}.kst{padding:6px 8px;font-size:13px;flex:1 1 45%;justify-content:flex-start}.kin-card{padding:20px 16px}}
+`; document.head.appendChild(st); })();
+
+
+/* ============ תצוגה לפי ממדים / לפי בעלי תפקידים (2.12.2026) ============
+   המתג מופיע בדפי האיסוף (מסגרות, גפ"ה), בעיבוד ובדו"ח. הבחירה נשמרת במכשיר.
+   בתצוגה לפי ממדים: תשובה במסגרת נשמרת אצל ממ"ג/מ"פ (נשאל את כל השאלות),
+   ובגפ"ה אצל בעל התפקיד שהשאלה שלו. כך שתי התצוגות מראות את אותה תשובה. */
+function K_MODE(){ try{ return localStorage.getItem('kViewMode')==='dim'?'dim':'role'; }catch(e){ return 'role'; } }
+function kSetMode(m){ try{ localStorage.setItem('kViewMode',m); }catch(e){} render(); window.scrollTo(0,0); }
+function kModeHTML(){ const m=K_MODE();
+  return `<div class="kmode no-print"><span class="kmode-l">תצוגה:</span><div class="kmode-seg">
+    <button class="${m==='dim'?'on':''}" onclick="kSetMode('dim')">${svg('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>')}לפי ממדים</button>
+    <button class="${m==='role'?'on':''}" onclick="kSetMode('role')">${svg('<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>')}לפי בעלי תפקידים</button>
+  </div></div>`; }
+
+/* מי שומר את התשובה בתצוגת הממדים */
+function kGphOwner(ti,ci){ return GPH_ROLES.find(r=>kHas('gph',r,'gph',ti,ci))||null; }
+function kDimRole(dim,ti,ci){ return kKind(dim)==='gph' ? kGphOwner(ti,ci) : 'mp'; }
+/* מה מוצג בתצוגת הממדים: התשובה של ממ"ג/מ"פ, ואם אין — התשובה הסופית */
+function kDimGetter(dim,fid){ const kind=kKind(dim);
+  return (ti,ci)=>{ const r=kDimRole(dim,ti,ci); if(!r) return null;
+    const own=kRCell(kind,kind==='gph'?null:fid,r,dim,ti,ci); if(kSig(own)) return own;
+    return kind==='gph'?null:fwCell(fid,dim,ti,ci); }; }
+function kDimCtx(dim){ const kind=kKind(dim); return {kind, fid:kind==='gph'?null:S.ui.activeFw}; }
+function pickD(dim,ti,ci,k){ const x=kDimCtx(dim), r=kDimRole(dim,ti,ci); if(!r) return; const c=DATA[dim][ti].crits[ci];
+  const cur=kRCell(x.kind,x.fid,r,dim,ti,ci);
+  if(cur&&cur.opt===k) kSetR(x.kind,x.fid,r,dim,ti,ci,{opt:null,score:null,naMark:false,nc:false});
+  else { const o=critOpt(c,k); kSetR(x.kind,x.fid,r,dim,ti,ci,{opt:k,score:o?o.s:null,naMark:false,nc:false}); }
+  refreshTopic(dim,ti); }
+function naD(dim,ti,ci){ const x=kDimCtx(dim), r=kDimRole(dim,ti,ci); if(!r) return; const s=cellState(kRCell(x.kind,x.fid,r,dim,ti,ci));
+  kSetR(x.kind,x.fid,r,dim,ti,ci,{opt:null,score:null,naMark:s!=='na',nc:false}); refreshTopic(dim,ti); }
+function ncD(dim,ti,ci){ const x=kDimCtx(dim), r=kDimRole(dim,ti,ci); if(!r) return; const s=cellState(kRCell(x.kind,x.fid,r,dim,ti,ci));
+  kSetR(x.kind,x.fid,r,dim,ti,ci,{opt:null,score:null,naMark:s!=='nc',nc:s!=='nc'}); refreshTopic(dim,ti); }
+_kGuard('pickD', (dim)=>kCanScope(dim==='gph'?'gph':S.ui.activeFw));
+_kGuard('naD', (dim)=>kCanScope(dim==='gph'?'gph':S.ui.activeFw));
+_kGuard('ncD', (dim)=>kCanScope(dim==='gph'?'gph':S.ui.activeFw));
+
+/* תגית ליד שאלה בתצוגת הממדים */
+let K_DIMCC=null;
+function kSigTxt(c,cell){ if(!cell) return ''; if(cell.opt!=null) return cell.opt; return cell.nc?'לא נבדק':'לא רלוונטי'; }
+function kDimChip(dim,ti,ci){
+  const {kind,fid}=K_DIMCC; const c=DATA[dim][ti].crits[ci];
+  if(kind==='gph'){ const r=kGphOwner(ti,ci); return r?`<span class="k-share">${kic('users')}בעל תפקיד: ${kRoleLbl('gph',r)}</span>`:''; }
+  const mine=kRCell('fw',fid,'mp',dim,ti,ci), ms=kSig(mine);
+  const others=kQRoles(dim,ti,ci).filter(r=>r!=='mp').map(r=>({r,c:kRCell('fw',fid,r,dim,ti,ci)})).filter(x=>{ const s=kSig(x.c); return s&&s!=='nc'; });
+  if(!ms||ms==='nc'){ if(!others.length) return '';
+    return `<span class="k-share" title="בעלי תפקידים אחרים כבר ענו על השאלה">${kic('users')}ענו: ${others.map(x=>`${kRoleLbl('fw',x.r)} (${esc(kSigTxt(c,x.c))})`).join(', ')}</span>`; }
+  const diff=others.filter(x=>kSig(x.c)!==ms); if(!diff.length) return '';
+  const q=kQInfo(dim,ti,ci,fid);
+  return q.pick ? `<span class="k-diff ok">${kic('check')}${q.pick==='mp'?'התשובה הזו נבחרה לדו"ח':'נבחרה לדו"ח התשובה של '+kRoleLbl('fw',q.pick)}</span>`
+    : `<span class="k-diff" title="הבחירה איזו תשובה נכנסת לדו&quot;ח נעשית במסך העיבוד">${kic('split')}תשובה שונה אצל ${diff.map(x=>`${kRoleLbl('fw',x.r)} (${esc(kSigTxt(c,x.c))})`).join(', ')} · בוחרים בעיבוד</span>`; }
+(function(){ const _sc=kShareChip; kShareChip=function(dim,ti,ci){ return K_DIMCC?kDimChip(dim,ti,ci):_sc.apply(this,arguments); }; })();
+
+function kDimProg(dim,fid){ const scope=kKind(dim)==='gph'?'gph':fid, g=kDimGetter(dim,fid); let done=0,tot=0;
+  DATA[dim].forEach((t,ti)=>{ if(isTopicNA(scope,dim,ti)) return; t.crits.forEach((c,ci)=>{ if(c.w==null) return; tot++; if(cellAnswered(g(ti,ci))) done++; }); });
+  return {done,tot,pct:tot?Math.round(done/tot*100):0}; }
+function kDimTopics(dim,fid){ const scope=kKind(dim)==='gph'?'gph':fid;
+  K_DIMCC={kind:kKind(dim),fid}; const h=DATA[dim].map((t,ti)=>renderTopic(dim,DATA[dim],ti,kDimGetter(dim,fid),'pickD','naD',scope)).join(''); K_DIMCC=null; return h; }
+function kDimSummaryFw(fid,dim){ const tot=fwScore(fid), tb=band(tot);
+  return `<div class="fw-summary"><div class="fws-h">${svg(ICONS.dash,'style="width:15px;height:15px"')}הציונים שהתקבלו במסגרת זו<small class="k-fwsn">לפי התשובה הסופית לכל שאלה</small></div>
+    <div class="fws-grid">${FW_DIMS.map(d=>{ const val=fwDimScore(fid,d), bb=band(val);
+      return `<div class="fws-item ${d===dim?'cur':''}" data-dim="${d}"><span class="fws-lbl">${DIM_META[d].label}</span><span class="fws-val ${bb.k?'bg-'+bb.k:''}">${fmt(val)}</span></div>`; }).join('')}
+      <div class="fws-item total"><span class="fws-lbl">ציון מסגרת</span><span class="fws-val ${tb.k?'bg-'+tb.k:''}">${fmt(tot)}</span></div></div></div>`; }
+const K_DIMLEAD='התשובות שמסמנים בתצוגה הזו נשמרות אצל <b>ממ"ג/מ"פ</b>, ומופיעות גם בתצוגה לפי בעלי תפקידים. אם בעל תפקיד אחר ענה אחרת, מופיעה תגית ליד השאלה ובוחרים במסך העיבוד.';
+
+/* מסך מסגרות — לפי ממדים */
+function kViewFwDim(v){
+  if(!S.ui.activeFw||!S.frameworks.find(f=>f.id===S.ui.activeFw)) S.ui.activeFw=S.frameworks[0].id;
+  const fwId=S.ui.activeFw; if(!FW_DIMS.includes(S.ui.dim)) S.ui.dim=FW_DIMS[0]; const dim=S.ui.dim;
+  const tabs=S.frameworks.map(f=>{ const pr=kFwProg(f.id);
+    return `<button class="fw-tab ${f.id===fwId?'active':''}" onclick="selFw('${f.id}')">
+      <span class="dot" style="${pr.pct===100?'background:var(--good)':pr.pct>0?'background:var(--gold)':''}"></span>
+      ${esc(f.label||'מסגרת')}<span class="pct">${pr.pct}%</span></button>`;}).join('');
+  const dimBtns=FW_DIMS.map(d=>{ const p=kDimProg(d,fwId); const full=p.tot&&p.pct===100;
+    return `<button class="${d===dim?'active':''} ${full?'done':''}" data-dim="${d}" onclick="selDim('${d}')">${DIM_META[d].label}<span class="mini">${p.done}/${p.tot}${full?' ✓':''}</span></button>`; }).join('');
+  const idx=FW_DIMS.indexOf(dim), last=FW_DIMS.length-1;
+  const back = idx>0 ? `<button class="btn btn-ghost" onclick="selDim('${FW_DIMS[idx-1]}')">${svg('<path d="M19 12H5M12 5l-7 7 7 7"/>')}${DIM_META[FW_DIMS[idx-1]].label}</button>`
+    : S.gphEnabled ? `<button class="btn btn-ghost" onclick="go('brigade')">${svg('<path d="M19 12H5M12 5l-7 7 7 7"/>')}ניהול הדרכה חטיבתי גפ"ה</button>` : '';
+  const next = idx<last ? `<button class="btn btn-primary" onclick="selDim('${FW_DIMS[idx+1]}')">${DIM_META[FW_DIMS[idx+1]].label}${svg('<path d="M19 12H5M12 19l-7-7 7-7"/>')}</button>`
+    : `<button class="btn btn-gold" onclick="go('dash')">${svg(ICONS.dash)}סיום — למסך העיבוד</button>`;
+  v.innerHTML=`
+  <div class="fw-tabs">${tabs}</div>
+  <div class="dimbar k-dimbar">${dimBtns}</div>
+  ${kDimSummaryFw(fwId,dim)}
+  <p class="lead" style="margin-bottom:6px">${dimIntro(dim)}</p>
+  <p class="lead k-dimlead" style="margin-bottom:16px">${K_DIMLEAD}</p>
+  ${kDimTopics(dim,fwId)}
+  <div class="flow-foot">${back}<div class="spacer"></div>${next}</div>`; }
+
+/* גפ"ה — לפי ממדים (כל השאלות ברשימה אחת) */
+function kViewBrigadeDim(v){
+  const p=kDimProg('gph',null), s=gphScore(), sb=band(s);
+  const next = S.frameworks.length ? `<button class="btn btn-primary" onclick="go('fw')">המשך לביקורת מסגרות${svg('<path d="M19 12H5M12 19l-7-7 7-7"/>')}</button>`
+    : `<button class="btn btn-gold" onclick="go('dash')">${svg(ICONS.dash)}סיום — למסך העיבוד</button>`;
+  v.innerHTML=`
+  <div class="card subcard" style="margin-bottom:16px">
+    <p class="lead" style="margin:0">ניהול הדרכה חטיבתי גפ"ה נבדק פעם אחת עבור היחידה הנסקרת ומשוקלל בציון המסכם. בתצוגה הזו כל השאלות ברשימה אחת. כל תשובה נשמרת אצל בעל התפקיד שהשאלה שלו, ומופיעה גם בתצוגה לפי בעלי תפקידים.</p>
+    <div id="kgphprog" style="margin-top:12px;display:flex;gap:18px;align-items:center;font-size:13px;color:var(--muted);font-weight:600">${kGphProgHTML(p)}</div>
+  </div>
+  <div class="fw-summary"><div class="fws-h">${svg(ICONS.dash,'style="width:15px;height:15px"')}ציון ניהול ההדרכה החטיבתי<small class="k-fwsn">לפי התשובה הסופית לכל שאלה</small></div>
+    <div class="fws-grid k-g1"><div class="fws-item total"><span class="fws-lbl">ציון גפ"ה</span><span class="fws-val ${sb.k?'bg-'+sb.k:''}">${fmt(s)}</span></div></div></div>
+  ${kDimTopics('gph',null)}
+  <div class="flow-foot">${S.frameworks.length?'':'<span class="btn-primary" hidden></span>'}<button class="btn btn-ghost" onclick="go('home')">${svg('<path d="M19 12H5M12 5l-7 7 7 7"/>')}חזרה להגדרות</button><div class="spacer"></div>${next}</div>`; }
+
+/* מתגים בין הגרסאות (ההצהרות האלה גוברות על הקודמות; העטיפות הקיימות עוטפות אותן) */
+function viewFw(v){ return K_MODE()==='dim' ? kViewFwDim(v) : viewFwRole(v); }
+function viewBrigade(v){ return K_MODE()==='dim' ? kViewBrigadeDim(v) : viewBrigadeRole(v); }
+function unansweredList(){ return K_MODE()==='dim' ? unansweredListDim() : unansweredListRole(); }
+function uqHTML(){ return K_MODE()==='dim' ? uqHTMLDim() : uqHTMLRole(); }
+function reportHTML(){ return K_MODE()==='dim' ? reportHTMLDim() : reportHTMLRole(); }
+function viewDash(v){
+  if(K_MODE()==='dim'){ viewDashDim(v); v.insertAdjacentHTML('afterbegin', kConflictHTML()); } else viewDashRole(v);
+  v.insertAdjacentHTML('afterbegin', kModeHTML()); }
+(function(){ const _vr=viewReport; viewReport=function(v){ _vr(v); v.insertAdjacentHTML('afterbegin', kModeHTML()); }; })();
+
+/* רענון נושא אחרי בחירה בתצוגת הממדים */
+function kDimRefresh(dim,ti){
+  const x=kDimCtx(dim); const scope=x.kind==='gph'?'gph':x.fid;
+  const el=document.getElementById('tp_'+dim+'_'+ti);
+  if(el){ const tmp=document.createElement('div'); K_DIMCC=x;
+    tmp.innerHTML=renderTopic(dim,DATA[dim],ti,kDimGetter(dim,x.fid),'pickD','naD',scope); K_DIMCC=null;
+    el.replaceWith(tmp.firstElementChild); }
+  renderNav();
+  document.querySelectorAll('.k-dimbar button').forEach(btn=>{ const p=kDimProg(btn.dataset.dim,x.fid); const full=p.tot&&p.pct===100;
+    const mini=btn.querySelector('.mini'); if(mini) mini.textContent=`${p.done}/${p.tot}${full?' ✓':''}`; btn.classList.toggle('done',!!full); });
+  document.querySelectorAll('.fw-summary .fws-item').forEach(it=>{ const d=it.dataset.dim;
+    const val = d ? fwDimScore(x.fid,d) : (x.kind==='gph'?gphScore():fwScore(x.fid));
+    const sp=it.querySelector('.fws-val'); if(sp){ const bb=band(val); sp.className='fws-val '+(bb.k?'bg-'+bb.k:''); sp.textContent=fmt(val); } });
+  if(x.kind==='fw') document.querySelectorAll('.fw-tab').forEach((b,i)=>{ const f=S.frameworks[i]; const pc=b.querySelector('.pct'); if(f&&pc) pc.textContent=kFwProg(f.id).pct+'%'; });
+  const gp=document.getElementById('kgphprog'); if(gp&&x.kind==='gph') gp.innerHTML=kGphProgHTML(kDimProg('gph',null));
+  if(typeof uqBackBtn==='function') uqBackBtn(); }
+(function(){ const _rt=refreshTopic; refreshTopic=function(dim,ti){ if(K_MODE()==='dim'&&(nav==='fw'||nav==='brigade')) return kDimRefresh(dim,ti); return _rt.apply(this,arguments); }; })();
+
+(function(){ const st=document.createElement('style'); st.textContent=`
+.kmode{display:flex;align-items:center;gap:10px;margin:0 0 14px;flex-wrap:wrap}
+.kmode-l{font-size:13px;font-weight:700;color:var(--muted)}
+.kmode-seg{display:inline-flex;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px}
+.kmode-seg button{display:flex;align-items:center;gap:7px;padding:8px 14px;border-radius:9px;font-weight:700;font-size:13.5px;color:var(--ink2)}
+.kmode-seg button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kmode-seg button.on{background:var(--white);color:var(--blue-700);box-shadow:0 1px 3px rgba(20,30,60,.12)}
+.k-dimlead{font-size:13px;background:var(--blue-50);border-radius:10px;padding:9px 12px}
+.fws-grid.k-g1{grid-template-columns:minmax(0,220px)}
+@media(max-width:700px){.kmode-seg{flex:1}.kmode-seg button{flex:1;justify-content:center;padding:9px 8px;font-size:13px}}
 `; document.head.appendChild(st); })();
 
 kBoot();
