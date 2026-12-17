@@ -1172,6 +1172,51 @@ button.k-tile{font-family:'Heebo',sans-serif;text-align:start;cursor:pointer;col
 @media(max-width:639px){.k-trb{display:none}.k-onlym{display:flex!important}.k-t4 button.k-tile small{display:none}}
 .k-ac .k-dtile small,.k-kc .k-dtile small{font-size:11px;text-align:center;line-height:1.15}
 
+/* ===== גרסה 17.12 ערב: מידע כללי מתקפל, סרגל צף, דף שלי, יומן ===== */
+.k-gi{margin:20px 40px 0;max-width:1100px;background:var(--k-card);border:1px solid var(--k-border);border-radius:18px;box-shadow:var(--k-sh)}
+.k-gi-h{display:flex;align-items:center;gap:12px;padding-inline-end:14px}.k-gi-h h1{flex:1;min-width:0;margin:0}
+.k-gi-t{width:100%;display:flex;align-items:center;gap:10px;padding:14px 18px;background:none;border:0;font-family:'Heebo',sans-serif;color:var(--k-fg);text-align:start;cursor:pointer;border-radius:18px;min-height:52px}
+.k-gi-t:focus-visible{outline:2px solid var(--k-blue2);outline-offset:-3px}
+.k-gi-t>svg{width:19px;height:19px;flex:none;color:var(--k-muted);transition:transform .18s}.k-gi.open .k-gi-t>svg{transform:rotate(180deg)}
+.k-gi-l{flex:none;font-size:12.5px;font-weight:700;color:var(--k-i1);background:var(--k-c1);border-radius:99px;padding:3px 11px}
+#kwstitle{font-size:16px;font-weight:800;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.k-gi.open #kwstitle{font-size:22px;font-weight:900;letter-spacing:-.01em;white-space:normal}
+#kgiw{font-size:14px;font-weight:600;color:var(--k-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}#kgiw:not(:empty)::before{content:'· '}.k-gi.open #kgiw{display:none}
+.k-gi:not(.open) .k-gi-b{display:none}.k-gi-b{padding:0 18px 16px}
+.k-gi-b .k-eyebrow{font-size:13.5px;color:var(--k-muted);font-weight:600;line-height:1.9}
+.k-gi-b .k-ws-tabs{padding:10px 0 0}.k-gi-b .k-ws-sub{padding:8px 0 0}.k-gi-b .k-ws-sub:empty,#kgif:empty{display:none}
+.k-gi-b .k-tab.on{background:var(--k-c1);color:var(--k-i1);border-color:transparent;box-shadow:none}.k-gi-b .k-tab:hover:not(:disabled):not(.on){background:var(--k-subtle)}
+#kgif{margin-top:12px;padding-top:12px;border-top:1px solid var(--k-border)}#kgif .fw-tabs{margin:0}
+/* סרגל שלבים צף: מופיע כשהסרגל הרגיל יוצא מהמסך */
+.kst-fl{position:sticky;top:0;height:0;z-index:25;visibility:hidden}.kst-fl.on{visibility:visible}
+.kst-fi{position:absolute;inset-inline:0;top:8px;background:var(--k-card);border:1px solid var(--k-border);border-radius:14px;box-shadow:0 10px 26px -12px rgba(20,27,46,.35);padding:5px 8px}
+.kst-fi .kst-row{gap:4px}.kst-fi .kst{min-height:40px;padding:5px 12px 5px 14px}.kst-fi .kst small{display:none}.kst-fi .kst-ln{min-width:8px}.kst-fi .kst-div{width:1px;align-self:stretch;margin:4px 8px;background:var(--k-border);flex:none}
+.kst-fi .kst.pp.on{background:var(--k-c4);color:var(--k-i4)}.kst-fi .kst.pp.on .kst-n{background:var(--k-i4);color:#fff}html[data-theme=dark] .kst-fi .kst.pp.on .kst-n{color:#0f1526}
+.kst-mini{display:none}
+html:has(.kst-fl){scroll-padding-top:74px}
+@media(max-width:760px){
+  .kst-fl{margin-inline:-6px}.kst-fi{padding:0;top:6px}
+  .kst-mini{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 12px;background:none;border:0;font:800 15px 'Heebo';color:var(--k-fg);text-align:start;cursor:pointer}
+  .kst-mini .kst-n{background:var(--k-i1);color:var(--k-card)}.kst-mini.pp .kst-n{background:var(--k-i4)}.kst-mini>span:nth-child(2){flex:1;min-width:0}.kst-mini small{font-size:13px;font-weight:600;color:var(--k-muted)}.kst-mini>svg{width:18px;height:18px;color:var(--k-muted);transition:transform .18s}
+  .kst-fi.open .kst-mini>svg{transform:rotate(180deg)}.kst-fi .kst-row{display:none}.kst-fi.open .kst-row{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:4px 8px 8px;border-top:1px solid var(--k-border)}
+  .kst-fi .kst{min-height:44px;width:100%;justify-content:flex-start;text-align:start}.kst-fi .kst-ln{display:none}.kst-fi .kst-div{width:auto;height:1px;margin:2px 8px}
+}
+/* דף שלי */
+.k-t3 small{font-weight:500}.k-col.hit{box-shadow:0 0 0 2px var(--k-blue2)}.k-col{transition:box-shadow .25s}
+/* יומן */
+.k-adr{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:1px solid var(--k-subtle)}.k-adr .k-un{flex:1;min-width:0}.k-adr .k-un b{display:block;font-size:15px;color:var(--k-fg)}.k-adr .k-un small{font-size:13px;color:var(--k-muted)}.k-adr time{font-size:14px;font-weight:600;color:var(--k-fg2);font-variant-numeric:tabular-nums}
+.k-evp{font-size:12.5px;font-weight:700;padding:3px 11px;border-radius:99px;white-space:nowrap}.k-evp.in{background:var(--k-c2);color:var(--k-i2)}.k-evp.out{background:var(--k-subtle);color:var(--k-fg2)}
+.k-adh{font-size:14px;font-weight:800;color:var(--k-fg);margin:18px 4px 8px}.k-adc>.k-adr:first-child{border-top:0}
+.k-str{display:grid;grid-template-columns:minmax(150px,230px) 1fr 56px;gap:4px 16px;align-items:center;padding:12px 18px;border-top:1px solid var(--k-subtle)}.k-str:first-child{border-top:0}
+.k-str b{font-size:15px;color:var(--k-fg)}.k-str small{display:block;font-size:12.5px;color:var(--k-muted)}.k-str .bar{height:12px;border-radius:4px;background:var(--k-subtle);overflow:hidden}.k-str .bar i{display:block;height:100%;background:var(--k-blue2);border-radius:4px}.k-str .c{font-size:17px;font-weight:800;text-align:end;font-variant-numeric:tabular-nums}.k-str.zero b{color:var(--k-muted)}
+.k-sts{font-size:15px;color:var(--k-fg2);margin:0 4px 14px;line-height:1.7}.k-sts b{color:var(--k-fg)}
+.k-atabs{margin-bottom:14px;width:max-content}
+@media(max-width:900px){.k-gi{margin:8px 16px 0}.k-gi-h{padding-inline-end:0}.k-gi-t{padding:11px 14px;gap:8px}.k-gi-b{padding:0 14px 14px}.k-gi.open #kwstitle{font-size:19px}.k-tabbar a{padding:6px 9px}}
+@media(min-width:640px) and (max-width:900px){.k-gi{margin:8px 24px 0}.k-tabbar a{padding:7px 12px}}
+@media(max-width:639px){.k-tiles.k-t3{grid-template-columns:repeat(3,1fr)!important;gap:8px}.k-t3 .k-tile{flex-direction:column;align-items:flex-start;gap:5px;padding:12px}.k-t3 .k-tile small{display:none}.k-t3 .k-tile span{font-size:13.5px}
+  .k-str{grid-template-columns:1fr 48px;padding:12px 14px}.k-str .bar{grid-column:1/-1;grid-row:2;height:8px}.k-str .c{grid-column:2;grid-row:1}.k-adr{padding:11px 14px;gap:10px;flex-wrap:nowrap}.k-atabs{width:auto}.k-atabs button{flex:1;justify-content:center}
+  .k-tabbar a{padding:6px 4px!important;min-width:0;flex:1}.k-tabbar a span{font-size:11px}}
+@media print{.k-gi,.kst-fl{display:none!important}}
 </style>
 <script>
 /* תצוגה בהירה או כהה: נקבעת לפני שהדף מצויר */
@@ -5657,8 +5702,8 @@ function kRoute(){
   const h=decodeURIComponent(location.hash.replace(/^#/,''));
   let r={v:kDefaultView()};
   if(/^i\//.test(h)){ const p=h.split('/'); r={v:'ws', id:p[1]}; }
-  else if(['mine','archive','new','users','units','assign','xls'].includes(h)) r={v:h};
-  if(/^(new|users|units|xls)$/.test(r.v) && !kIsAdmin()) r={v:kDefaultView()};
+  else if(['mine','archive','new','users','units','assign','xls','audit'].includes(h)) r={v:h};
+  if(/^(new|users|units|xls|audit)$/.test(r.v) && !kIsAdmin()) r={v:kDefaultView()};
   if(r.v!=='ws') { kWsClose(); KA.lastList=r.v; }
   if(r.v==='new' && !KA.draft) KA.draft=kBlankDraft();
   KA.route=r; kPopClose(); kRender();
@@ -5669,7 +5714,7 @@ function kOpen(id, target){ KA.pendingTarget=target||null; kGo('i/'+id); }
    מעטפת
    ===================================================================== */
 function kNavItems(){
-  if(kIsAdmin()){ const it=[['mine','me','שלי']]; it.push(['archive','arch','מאגר'],['units','unit','יחידות'],['users','users','משתמשים']); return it; }
+  if(kIsAdmin()){ const it=[['mine','me','שלי']]; it.push(['archive','arch','מאגר'],['units','unit','יחידות'],['users','users','משתמשים'],['audit','hist','יומן']); return it; }
   return [['mine','me','הביקורות שלי'],['archive','arch','מאגר']];
 }
 function kRender(){
@@ -5690,7 +5735,7 @@ function kTop(){ const me=KA.user; return `<div class="k-top">${kEmb(38)}<span d
 function kRenderMain(){
   const m=document.getElementById('kmain'); if(!m) return; const v=KA.route.v;
   if(v==='ws'){ kWsMount(m); return; }
-  const html = v==='mine'?kViewMine(): v==='archive'?kViewArchive(): v==='new'?kViewNew(): v==='users'?kViewUsers(): v==='assign'?kViewAssign(): v==='units'?kViewUnits(): v==='xls'?kViewXls(): '';
+  const html = v==='mine'?kViewMine(): v==='archive'?kViewArchive(): v==='new'?kViewNew(): v==='users'?kViewUsers(): v==='assign'?kViewAssign(): v==='units'?kViewUnits(): v==='xls'?kViewXls(): v==='audit'?kViewAudit(): '';
   m.innerHTML = kTop()+html;
   kAfterMain();
 }
@@ -6055,9 +6100,7 @@ function kWsMount(m){
   if(KA.ws.id!==id){ kWsClose(); KA.ws={id, doc:null, fws:{}, unsubs:[], ready:false, gotDoc:false, gotFw:false};
     KA.ws.unsubs.push(KA.store.listenInsp(id, (d,fromCache)=>{ if(KA.ws.id!==id) return; KA.ws.doc=d; KA.ws.docCache=!!fromCache; KA.ws.gotDoc=true; kWsApply(); }));
     KA.ws.unsubs.push(KA.store.listenFws(id, f=>{ if(KA.ws.id!==id) return; KA.ws.fws=f||{}; KA.ws.gotFw=true; kWsApply(); })); }
-  m.innerHTML = kTop()+`<div class="k-ws"><div class="k-ws-head"><button class="k-back" onclick="kWsBack()" title="חזרה">${kic('fwd')}</button>
-    <div class="k-tt"><div class="k-eyebrow" id="kwseye"></div><h1 id="kwstitle">טוען…</h1></div><div class="k-end k-hide-m" style="margin-inline-start:auto"><span data-kbadge>${kBadgeHTML()}</span></div></div>
-    <nav class="k-ws-tabs" id="nav"></nav><div class="k-ws-sub" id="crumb"></div><span id="ptitle" hidden></span><span id="ctx" hidden></span>
+  m.innerHTML = kTop()+`<div class="k-ws">${kGiHTML()}<span id="ptitle" hidden></span><span id="ctx" hidden></span>
     <div class="view" id="view"><div class="k-loading"><i></i><p>טוען את הביקורת…</p></div></div></div>`;
   if(KA.ws.ready){ kWsHeadRefresh(); render(); }
 }
@@ -7028,7 +7071,7 @@ Object.assign(K_ICON,{
   users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
   split:'<path d="M16 3h5v5M8 3H3v5M21 3l-7.5 7.5M3 3l7.5 7.5M12 14v7"/>'
 });
-TITLES.fw=['ביקורת מסגרות','איסוף נתונים בשטח לפי בעלי התפקידים: מג"ד/רע"ן, ממ"ג/מ"פ, מ"מים/מ"כים וחניכים'];
+TITLES.fw=['ביקורת מסגרות',''];
 TITLES.brigade=['ניהול הדרכה חטיבתי גפ"ה','שאלות לשיחה עם מפקד ביה"ס, מג"ד/רע"ן ומפקדת גפ"ה'];
 
 /* הרשאות לפונקציות החדשות */
@@ -8187,7 +8230,9 @@ function kEnter(u){
 async function kLogout(msg){
   const note=typeof msg==='string'?msg:'';
   if(!note && KC.pend && !confirm('יש שינויים שעוד לא נשמרו בענן. לצאת בכל זאת? השינויים האלה יימחקו מהמכשיר.')) return;
+  if(KA.outing) return; KA.outing=true;
   try{ kFlush(); }catch(e){}
+  await kAuditOut(note);
   kWsClose(); KA.unsubs.forEach(f=>{ try{f();}catch(e){} }); KA.unsubs=[]; KA.user=null; kPopClose(); kModalClose();
   if(!note && KC.pend) await new Promise(r=>{ const t0=Date.now(), i=setInterval(()=>{ if(!KC.pend||Date.now()-t0>3000){ clearInterval(i); r(); } },100); });
   try{ await kAuth().signOut(); }catch(e){}
@@ -8228,7 +8273,6 @@ function kViewUsers(){
       <div class="k-bar"><label class="k-srch" style="max-width:420px">${kic('search')}<input id="kuserq" value="${kesc(KA.uq)}" placeholder="חיפוש לפי שם או דרגה" oninput="KA.uq=this.value;kUsersList()"></label></div>
       <div class="k-card" id="kulist">${kUListHTML()}</div>
       ${gone.length?`<details ${KL.dGone?'open':''} ontoggle="KL.dGone=this.open" style="margin-top:16px"><summary class="k-muted" style="cursor:pointer;font-weight:600;font-size:14px">משתמשים שהוסרו (${gone.length})</summary><div class="k-card" style="margin-top:10px">${gone.map(kURow).join('')}</div></details>`:''}
-      <details ${KL.dLog?'open':''} ontoggle="KL.dLog=this.open" style="margin-top:16px"><summary class="k-muted" style="cursor:pointer;font-weight:600;font-size:14px">יומן פעולות</summary><div class="k-card k-log" style="margin-top:10px">${(KL.log||[]).map(x=>`<div><b>${K_LOGT[x.type]||kesc(x.type)}</b><span>${kesc(kUName(x.by))}${x.to!==x.by?` ← ${kesc(kUName(x.to))}`:''}</span><small>${kWhen(x.at)}</small></div>`).join('')||'<div class="k-empty">עדיין אין פעולות</div>'}</div></details>
       <div class="k-card k-guard"><div><b>בדיקת הגנה</b><small>בודקת אם אפשר לקרוא את הנתונים בלי להתחבר</small></div><span id="kguard" class="${(KL.guard||[])[0]||''}">${(KL.guard||[])[1]||''}</span><button class="k-btn k-btn-g k-btn-sm" onclick="kGuardTest()">${kic('shield')}בדיקה</button></div>
       <p class="k-note">${kic('lock')}הסיסמאות לא גלויות לאף אחד, גם לא למנהלות. מהמספר האישי מוצגות רק 3 הספרות האחרונות.</p></div>`; }
 function kUListHTML(){ const q=KA.uq.trim(); return kUsersSorted().filter(u=>!q||(u.name+' '+(u.rank||'')).includes(q)).map(kURow).join('')||'<div class="k-empty">לא נמצאו משתמשים</div>'; }
@@ -8238,7 +8282,7 @@ function kUsersList(){ const el=document.getElementById('kulist'); if(el) el.inn
 function kGuardSet(c,m){ KL.guard=[c,m]; const el=document.getElementById('kguard'); if(el){ el.className=c; el.textContent=m; } }
 async function kGuardTest(){ kGuardSet('','בודק…');
   const base=`https://firestore.googleapis.com/v1/projects/${K_CFG.projectId}/databases/(default)/documents/`, out=[];
-  try{ for(const c of ['bkr_insp','bkr_users','bkr_sec','bkr_acc','bkr_log','bkr_login']){ const r=await fetch(`${base}${c}?pageSize=1&key=${K_CFG.apiKey}`); out.push(r.status); }
+  try{ for(const c of ['bkr_insp','bkr_users','bkr_sec','bkr_acc','bkr_log','bkr_login','bkr_audit','bkr_stat']){ const r=await fetch(`${base}${c}?pageSize=1&key=${K_CFG.apiKey}`); out.push(r.status); }
     if(out.some(s=>s===200)) kGuardSet('no','הנתונים פתוחים! יש לתקן את החוקים ב-Firebase'); else if(out.every(s=>s===403||s===401)) kGuardSet('ok','הנתונים נעולים'); else kGuardSet('no','לא הצלחתי לבדוק'); }
   catch(e){ kGuardSet('no','אין חיבור לשרת'); } }
 
@@ -9035,17 +9079,16 @@ function kMyCard([id,d]){ const m=d.meta||{}, R=kMyRoles(d), st=kStatus(d), j=!R
   return `<div class="k-card k-kc"><div class="k-kct">${kDTile(d)}<div><h5>${kesc(m.name||'ביקורת הדרכה')}</h5><div class="k-s">${[kesc(m.unit||''),kRange(m)].filter(Boolean).join(' · ')}</div></div></div>${kIsNewFor(d)?'<span class="k-nwp">שיבוץ חדש</span>':''}${kIsPost(d)?`<div>${kPostTag(d)}</div>`:''}
     <div class="k-kcr">${kic(j?'clock':ed.length?'pen':'eye')}<span>${kesc(lbl)}</span></div>${j||st==='cancel'?'':`<div class="k-kcp"><div class="k-mbar ${p===100?'ok':''}"><i style="width:${p}%"></i></div><span>${p===0?'עוד לא מולאו שאלות':p===100?'כל השאלות מולאו':`מולאו ${p}% מהשאלות`}</span></div>`}
     ${j?kJoinBtn(id,d,true):`<button class="k-btn ${st==='run'?'k-btn-p':'k-btn-g'} k-btn-sm" onclick="kOpen('${id}','${kTargetOf(R)}')">${st==='done'||st==='cancel'?'לצפייה':!ed.length?'לעיבוד ולדו"ח':p?'המשך מילוי':'התחלת הכנה'} ${kic('arrow')}</button>`}</div>`; }
-function kViewMine(){ const me=kMeU(), today=new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long'}).format(new Date()), mine=kSortInsps(Object.entries(KA.insps).filter(([id,d])=>kMyRoles(d).length||kMyJoin(d)));
+function kViewMine(){ const me=kMeU(), mine=kSortInsps(Object.entries(KA.insps).filter(([id,d])=>kMyRoles(d).length||kMyJoin(d)));
   const G={plan:[],run:[],done:[],cancel:[]}; mine.forEach(x=>G[kStatus(x[1])].push(x)); const nx=G.plan.find(([i,d])=>(d.meta||{}).dateFromISO), T=kToday();
   let line=''; if(KA.inspsReady){ if(nx){ const m=nx[1].meta, n=kDaySpan(T,m.dateFromISO); line=`הביקורת הבאה שלך ${n===1?'מחר':n===2?'מחרתיים':`בעוד ${n} ימים`}: <b>${kesc(m.unit||kInspName(nx[1]))}</b>, ${kRange({dateFromISO:m.dateFromISO})}`; } else line=G.run.length?'אין לך ביקורת נוספת אחרי הביקורת שבביצוע.':'אין לך ביקורת קרובה.'; }
-  const head=`<div class="k-head"><div><div class="k-eyebrow">${kesc(today)}</div><h1>${kHello()}, ${kesc(kFirst(me.name))}</h1><p class="k-next">${line}</p></div><div class="k-end k-hide-m"><span data-kbadge>${kBadgeHTML()}</span></div></div>`;
+  const head=`<div class="k-head"><div><h1>${kHello()}, ${kesc(kFirst(me.name))}</h1><p class="k-next">${line}</p></div><div class="k-end k-hide-m"><span data-kbadge>${kBadgeHTML()}</span></div></div>`;
   if(!KA.inspsReady) return head+`<div class="k-content"><div class="k-loading"><i></i><p>טוען ביקורות…</p></div></div>`;
   const miss=KA.users[kMe()]&&(!K_GEN[me.gender]||!K_LIC[me.lic])?`<div class="k-banner2">${kic('me')}<div><b>חסרים פרטים עליך</b> · איך לפנות אליך, ואם יש לך רישיון צבאי. זה לוקח חצי דקה.</div><button class="k-btn k-btn-p k-btn-sm" onclick="kPhoneForm()">השלמת הפרטים</button></div>`:'';
   const open=Object.values(KA.insps).filter(kCanJoin).length, find=open&&!kIsAdmin()?`<button class="k-btn k-btn-g k-btn-sm" onclick="kArcGo('miss')">${kic('users')}${open===1?'ביקורת אחת מחפשת בקרים':`${open} ביקורות מחפשות בקרים`}</button>`:'';
   if(!mine.length) return head+`<div class="k-content k-mc">${miss}<div class="k-card k-empty">${kic('inbox')}<b>${kIsAdmin()?'אין לך ביקורות משובצות':'עוד לא שובצת לביקורת'}</b>${kIsAdmin()?'כאן יופיעו ביקורות שבהן שובצת כבקר/ית או כמפקד/ת הביקורת.':'כשישבצו אותך לביקורת, היא תופיע כאן.'}<div style="margin-top:16px">${find||`<button class="k-btn k-btn-g" onclick="kGo('archive')">${kic('arch')}למאגר הביקורות</button>`}</div></div></div>`;
-  const y=new Date().getFullYear(), r=kAsgData(y).find(x=>x.id===kMe())||{done:0,next:0};
-  const col=(k,t,e)=>`<section class="k-col ${k}"><h4><i></i>${t}<em>${G[k].length}</em></h4>${G[k].map(kMyCard).join('')||`<p class="k-cole">${e}</p>`}</section>`;
-  return head+`<div class="k-content k-mc">${miss}<div class="k-tiles k-t4">${kTile(G.run.length,'בביצוע עכשיו','לפי תאריכי הביקורת','run')}${kTile(G.plan.length,'מתוכננות','עוד לא התחילו','plan')}${kTile(G.done.length,'הסתיימו','מאז ומתמיד','done')}${kTile(r.done+r.next,`ימי ביקורת ב-${y}`,`${r.done} בוצעו · ${r.next} עוד לפניך`)}</div>
+  const col=(k,t,e)=>`<section class="k-col ${k}"><h4><i></i>${t}</h4>${G[k].map(kMyCard).join('')||`<p class="k-cole">${e}</p>`}</section>`;
+  return head+`<div class="k-content k-mc">${miss}<div class="k-tiles k-t3">${kMineTile('plan',G.plan.length,'מתוכננות','עוד לא התחילו')}${kMineTile('run',G.run.length,'בביצוע','לפי תאריכי הביקורת')}${kMineTile('done',G.done.length,'הסתיימו','מאז ומתמיד')}</div>
     ${find?`<div class="k-bar">${find}</div>`:''}<div class="k-kan">${col('plan','מתוכננות','אין ביקורות מתוכננות')}${col('run','בביצוע','אין ביקורת בביצוע')}${col('done','הסתיימו','עוד לא הסתיימו ביקורות')}</div>
     ${G.cancel.length?`<details style="margin-top:16px"><summary class="k-muted" style="cursor:pointer;font-weight:600;font-size:14px">ביקורות שבוטלו (${G.cancel.length})</summary><div class="k-kan" style="margin-top:10px">${G.cancel.map(kMyCard).join('')}</div></details>`:''}
     <p class="k-note">${kic('lock')}בכל ביקורת אפשר לצפות בכל הענפים. לערוך אפשר רק את הענף שלך.</p></div>`; }
@@ -9079,7 +9122,7 @@ function kPrepBarHTML(scope){ const p=kPrepScan(scope), st=kPrepState(scope), ca
   return `<div class="kp-bar" id="kpbar" data-scope="${scope}"><div class="kp-t"><b>${!g?'כל שאלות ההכנה מולאו':g===1?'נשארה שאלה אחת בהכנה':`נשארו ${g} שאלות בהכנה`}</b><span>${p.done} מתוך ${p.tot} קריטריונים מולאו${st?` · הסתיים ב-${kWhen(st.at)}`:''}</span><i><em style="width:${pct}%"></em></i></div>${b}</div>`; }
 function kStepperHTML(scope){ const cur=kStep(scope), lock=kPrepPass(scope)?99:kReadOK(scope)?2:1, s=kPrepStat(scope);
   const b=i=>{ const n=i+1, t=K_STEPS[i], st=n===cur?'on':n<cur?'done':'', lk=n>lock, nm=n===2&&cur>2&&/no|run/.test(s[0]); return `<button class="kst ${st} ${lk?'lock':''} ${nm?'warn':''}" ${n===cur?'aria-current="step"':''} ${lk?`title="נפתח אחרי ${lock===1?'קריאת ההנחיות':'סיום ההכנה'}"`:''} onclick="kGoStep('${scope}',${n})"><span class="kst-n">${lk?kic('lock'):nm?'!':n<cur?'✓':n}</span><span class="kst-t">${t}${nm?`<small>${s[1]}</small>`:''}</span></button>`; }, ln='<i class="kst-ln"></i>';
-  return `<div class="kst-bar kst5 kst-g"><div class="kst-grp prep ${cur<=2?'cur':''}"><span class="kst-gl">שלב ההכנה</span><div class="kst-row">${b(0)}${ln}${b(1)}</div></div><div class="kst-grp insp ${cur>2?'cur':''}"><span class="kst-gl">הביקורת עצמה</span><div class="kst-row">${b(2)}${ln}${b(3)}${ln}${b(4)}</div></div></div>`; }
+  return `<div class="kst-bar kst5 kst-g"><div class="kst-grp prep ${cur<=2?'cur':''}"><span class="kst-gl">שלב ההכנה</span><div class="kst-row">${b(0)}${ln}${b(1)}</div></div><div class="kst-grp insp ${cur>2?'cur':''}"><span class="kst-gl">הביקורת ביחידה</span><div class="kst-row">${b(2)}${ln}${b(3)}${ln}${b(4)}</div></div></div>`+kStkHTML([0,1,2,3,4].map(b),cur); }
 /* הסימון בתוך המסגרת. לא נכנס לדו"ח */
 function kPrepMark(scope){ if(!scope||kStep(scope)<3) return ''; const [c,t,x]=kPrepStat(scope); return /no|run/.test(c)?`<div class="k-banner ${c==='no'?'bad':'ro'} k-pmk">${kic('alert')}<span><b>${t}</b>${x?' · '+x:''}</span>${kCanScope(scope)?`<button class="k-link" onclick="kGoStep('${scope}',2)">${kic('fwd')}חזרה להכנה</button>`:''}</div>`:''; }
 ['viewFw','viewBrigade'].forEach(n=>{ const f=n==='viewFw'?viewFw:viewBrigade, w=function(v){ f(v); const b=v.querySelector('.kst-bar'), h=b&&kPrepMark(n==='viewFw'?S.ui.activeFw:'gph'); if(h) b.insertAdjacentHTML('afterend',h); }; if(n==='viewFw') viewFw=w; else viewBrigade=w; });
@@ -9150,6 +9193,85 @@ kViewArchive=function(){ const all=Object.entries(KA.insps), adm=kIsAdmin(), leg
 /* ---- רענון חי ---- */
 const _vLive=kLiveRefresh; kLiveRefresh=function(kind){ if(KI.lock) return; _vLive.apply(this,arguments); if(kind==='insps'||kind==='users'){ if(KA.user&&kIsAdmin()){ clearTimeout(K_SLOT_T); K_SLOT_T=setTimeout(kSlotSweep,1500); } if(KA.route&&KA.route.v==='ws') kWaitRefresh(); } };
 
+
+/* =====================================================================
+   גרסה 17.12 ערב (US-46 עד US-52)
+   "מידע כללי" מתקפל בכל מסכי הביקורת, וסרגל שלבים צף
+   ===================================================================== */
+K_ICON.hist='<path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.500 2"/>';
+const kGiOpen=()=>{ let v=null; try{ v=localStorage.getItem('kGi'); }catch(e){} if(v===null) v=KA.gi; return v===null||v===undefined?innerWidth>=640:v==='1'; };
+function kGiTog(){ const o=!kGiOpen(); KA.gi=o?'1':'0'; try{ localStorage.setItem('kGi',KA.gi); }catch(e){} kGiSync(); kStkSync(); }
+function kGiSync(){ const p=document.getElementById('kgi'); if(!p) return; const o=kGiOpen(); p.classList.toggle('open',o); p.querySelector('.k-gi-t').setAttribute('aria-expanded',o);
+  if(!S||!KA.ws.ready) return; const f=nav==='fw'&&S.frameworks.find(x=>x.id===S.ui.activeFw); document.getElementById('kgiw').textContent=f?(f.label||'מסגרת'):(TITLES[nav]||[''])[0]; const n=document.getElementById('nav'), t=o&&n.querySelector('.k-tab.on'); if(t&&n.scrollWidth>n.clientWidth){ const A=n.getBoundingClientRect(), B=t.getBoundingClientRect(); if(B.left<A.left+24||B.right>A.right) n.scrollLeft+=(B.left+B.right)/2-(A.left+A.right)/2; } }
+const kGiHTML=()=>`<section class="k-gi ${kGiOpen()?'open':''}" id="kgi"><div class="k-gi-h"><h1><button class="k-gi-t" onclick="kGiTog()" aria-expanded="${kGiOpen()}" aria-controls="kgib"><span class="k-gi-l">מידע כללי</span><span id="kwstitle">טוען…</span><span id="kgiw"></span>${kic('down')}</button></h1><div class="k-end k-hide-m"><span data-kbadge>${kBadgeHTML()}</span></div></div>
+    <div class="k-gi-b" id="kgib"><div class="k-eyebrow" id="kwseye"></div><nav class="k-ws-tabs" id="nav"></nav><div class="k-ws-sub" id="crumb"></div><div id="kgif"></div></div></section>`;
+/* בחירת המסגרת עוברת מהמסך אל תוך "מידע כללי" */
+const _wRender=render; render=function(){ _wRender.apply(this,arguments); const v=document.getElementById('view'), s=document.getElementById('kgif'); if(!v||!s||!S||!KA.ws.ready) return; const t=v.querySelector('.fw-tabs'); s.replaceChildren(...(t?[t]:[])); kGiSync(); kStkSync(); kStatHit(); };
+
+function kStkHTML(B,cur){ const pp=cur<=2, C=B.map((h,i)=>i<2?h.replace('class="kst ','class="kst pp '):h), ln='<i class="kst-ln"></i>';
+  return `<div class="kst-fl"><div class="kst-fi"><button class="kst-mini ${pp?'pp':''}" aria-expanded="false" onclick="kStkTog(this)"><span class="kst-n">${cur}</span><span>${K_STEPS[cur-1]} <small>· שלב ${cur} מתוך 5</small></span>${kic('down')}</button><div class="kst-row">${C[0]}${ln}${C[1]}<i class="kst-div"></i>${C[2]}${ln}${C[3]}${ln}${C[4]}</div></div></div>`; }
+function kStkTog(b,off){ const f=b.closest('.kst-fi'), o=off?false:!f.classList.contains('open'); f.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }
+function kStkSync(){ const f=document.querySelector('.kst-fl'), b=document.querySelector('.kst-bar'); if(!f||!b) return; const on=b.getBoundingClientRect().bottom<58; if(f.classList.contains('on')!==on){ f.classList.toggle('on',on); if(!on) kStkTog(f.querySelector('.kst-mini'),true); } }
+addEventListener('scroll',kStkSync,{passive:true}); addEventListener('resize',kStkSync);
+document.addEventListener('pointerdown',e=>{ const o=document.querySelector('.kst-fi.open'); if(o&&!o.contains(e.target)) kStkTog(o.querySelector('.kst-mini'),true); });
+
+/* ---- דף "שלי": לחיצה על ריבוע מובילה לטור שלו ---- */
+function kMineCol(k){ const c=document.querySelector('.k-col.'+k); if(!c) return; c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<640?'start':'nearest'}); c.classList.add('hit'); setTimeout(()=>c.classList.remove('hit'),1600); }
+const kMineTile=(k,n,t,s)=>`<button class="k-card k-tile ${k} ${n?'':'zero'}" onclick="kMineCol('${k}')"><b>${n}</b><div><span>${t}</span><small>${s}</small></div></button>`;
+
+/* =====================================================================
+   יומן כניסות והתנתקויות, וסטטיסטיקת שימוש (US-49, US-50)
+   bkr_audit/{id} = {uid, ev:'in'|'out', why, at: שעון השרת} · אי אפשר לערוך. נמחק אחרי שנה
+   bkr_stat/{YYYY-MM-DD} = {d, a:{דף:כמות} מנהלות, i:{דף:כמות} בקרים} · בלי שמות
+   ===================================================================== */
+const K_YEAR=365, kTs=x=>x&&x.toMillis?x.toMillis():+x||0, kFV=()=>firebase.firestore.FieldValue;
+const kAudit=(ev,why)=>kCol('audit').doc().set({uid:kMe(),ev,why,at:kFV().serverTimestamp()}).catch(e=>console.warn('[audit]',e&&e.code));
+async function kAuditOut(note){ if(!KA.user||!navigator.onLine) return; const why=!note?'self':/שעה/.test(note)?'idle':/הוסר/.test(note)?'gone':/אופסה/.test(note)?'pw':'role';
+  try{ await kWithTimeout(Promise.all([kAudit('out',why),kStatFlush()]),2500); }catch(e){} }
+/* כניסה נרשמת פעם אחת: בהקלדת סיסמה, או בפתיחת המערכת מחדש כשהמכשיר עדיין מחובר. רענון לא נרשם */
+const _wEnter=kEnter; kEnter=function(u){ let seen=false; try{ seen=!!sessionStorage.getItem('kIn'); }catch(e){} const fresh=KI.fresh; _wEnter(u); if(KA.user&&!KI.lock&&(fresh||!seen)) kAudit('in',fresh?'pw':'keep'); };
+
+const K_PG={ mine:['שלי'], archive:['מאגר הביקורות'], assign:['שיבוצים'], units:['יחידות',1], users:['משתמשים',1], audit:['יומן ושימוש',1], 'new':['ביקורת חדשה',1], xls:['ייבוא מאקסל',1],
+  w_home:['פרטי הביקורת',0,1], w_brigade:['גפ"ה',0,1], w_fw:['ביקורת מסגרות',0,1], w_dash:['עיבוד',0,1], w_report:['דו"ח',0,1] };
+const KST={buf:{},t:0};
+function kStatHit(){ if(!KA.user||KI.lock) return; const ws=KA.route.v==='ws'; if(ws&&!KA.ws.ready) return; const k=ws?'w_'+nav:KA.route.v; if(!K_PG[k]) return; const id=k+(ws?'|'+KA.ws.id:''); let last=KST.last; try{ last=sessionStorage.getItem('kPg')||last; }catch(e){}
+  if(last===id) return; KST.last=id; try{ sessionStorage.setItem('kPg',id); }catch(e){} KST.buf[k]=(KST.buf[k]||0)+1; clearTimeout(KST.t); KST.t=setTimeout(kStatFlush,15000); }
+function kStatFlush(){ clearTimeout(KST.t); const K=Object.keys(KST.buf); if(!K.length||!KA.user||!navigator.onLine) return Promise.resolve(); const b=KST.buf, o={}; KST.buf={}; K.forEach(k=>{ o[k]=kFV().increment(b[k]); }); const d=kToday();
+  return kCol('stat').doc(d).set({d,[kIsAdmin()?'a':'i']:o},{merge:true}).catch(e=>console.warn('[stat]',e&&e.code)); }
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) kStatFlush(); }); addEventListener('online',()=>kStatFlush());
+const _wKRender=kRender; kRender=function(){ _wKRender.apply(this,arguments); kStatHit(); };
+
+KA.au={tab:'in',per:30,q:'',ev:'',n:300,rows:null,stat:null,at:0,err:'',who:'all'};
+const K_AUW={self:'יציאה ביוזמת המשתמש',idle:'שעה בלי שימוש',gone:'המשתמש הוסר מהמערכת',pw:'הסיסמה אופסה',role:'ההרשאה השתנתה',keep:'המכשיר כבר היה מחובר',pwin:'עם סיסמה'};
+async function kAudLoad(){ const A=KA.au, key=[A.tab,A.per,A.n].join(); A.busy=key; const from=new Date(); from.setHours(0,0,0,0); from.setDate(from.getDate()-A.per+1); A.err='';
+  try{ if(A.tab==='in'){ const s=await kCol('audit').where('at','>=',from).orderBy('at','desc').limit(A.n).get(), L=[]; s.forEach(d=>L.push(d.data())); if(A.busy!==key) return; A.rows=L; }
+    else if(A.tab==='use'){ const s=await kCol('stat').where('d','>=',kLocalISO(from)).get(), L=[]; s.forEach(d=>L.push(d.data())); if(A.busy!==key) return; A.stat=L; } }
+  catch(e){ if(A.busy!==key) return; A.err=e&&e.code==='permission-denied'?'rules':'net'; }
+  A.key=key; A.at=Date.now(); A.busy=''; if(KA.route.v==='audit') kAudDraw(); kAudPurge(); }
+/* רשומות מלפני יותר משנה נמחקות, פעם אחת בכל כניסה של מנהלת לדף */
+async function kAudPurge(){ if(KA.au.pg) return; KA.au.pg=1; try{ const s=await kCol('audit').where('at','<',new Date(Date.now()-(K_YEAR+1)*864e5)).limit(300).get(); if(s.empty) return; const b=firebase.firestore().batch(); s.docs.forEach(d=>b.delete(d.ref)); await b.commit(); }catch(e){ console.warn('[audit]',e&&e.code); } }
+function kAudSet(o){ Object.assign(KA.au,o); if('tab' in o||'per' in o) KA.au.n=300; kRenderMain(); }
+function kAudDraw(){ const el=document.getElementById('kaudl'); if(el) el.innerHTML=kAudBody(); }
+const kAudErr=e=>`<div class="k-card k-empty">${kic('lock')}<b>${e==='rules'?'השרת עוד לא מאפשר את היומן':'לא הצלחתי לטעון'}</b>${e==='rules'?'צריך לפרסם ב-Firebase את החוקים של הגרסה הזו. ההוראות במסמך התחזוקה.':'בדקו את החיבור לאינטרנט ונסו שוב.'}<div style="margin-top:14px"><button class="k-btn k-btn-g" onclick="KA.au.at=0;kRenderMain()">ניסיון חוזר</button></div></div>`;
+function kAudBody(){ const A=KA.au; if(A.tab==='act') return `<div class="k-card k-log">${(KL.log||[]).map(x=>`<div><b>${K_LOGT[x.type]||kesc(x.type)}</b><span>${kesc(kUName(x.by))}${x.to!==x.by?` ← ${kesc(kUName(x.to))}`:''}</span><small>${kWhen(x.at)}</small></div>`).join('')||'<div class="k-empty">עדיין אין פעולות</div>'}</div><p class="k-note">${kic('info')}60 הפעולות האחרונות של המנהלות: סיסמאות, הוספה והסרה של משתמשים ושינויי הרשאה.</p>`;
+  if(A.err) return kAudErr(A.err); const load='<div class="k-loading"><i></i><p>טוען…</p></div>';
+  if(A.tab==='use') return A.stat&&A.key===['use',A.per,A.n].join()?kUseHTML():load;
+  if(!A.rows||A.key!==['in',A.per,A.n].join()) return load;
+  const q=A.q.trim(), L=A.rows.filter(r=>(!A.ev||r.ev===A.ev)&&(!q||kUName(r.uid).includes(q))), T=kToday(), Y=kAddDays(T,-1); let day='', h='';
+  L.forEach(r=>{ const d=new Date(kTs(r.at)), iso=kLocalISO(d); if(iso!==day){ h+=`${day?'</div>':''}<h4 class="k-adh">${iso===T?'היום':iso===Y?'אתמול':new Intl.DateTimeFormat('he-IL',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)}</h4><div class="k-card k-adc">`; day=iso; }
+    const n=kUName(r.uid); h+=`<div class="k-adr">${kAv((KA.users[r.uid]||{}).name||'?')}<div class="k-un"><b>${kesc(n)}</b><small>${K_AUW[r.ev==='in'&&r.why==='pw'?'pwin':r.why]||''}</small></div><span class="k-evp ${r.ev==='in'?'in':'out'}">${r.ev==='in'?'כניסה':'התנתקות'}</span><time><bdi dir="ltr">${kpad(d.getHours())}:${kpad(d.getMinutes())}</bdi></time></div>`; });
+  if(day) h+='</div>'; else h=`<div class="k-card k-empty">${kic('hist')}<b>${A.rows.length?'לא נמצאו רשומות':'עדיין אין כניסות בתקופה הזו'}</b>${A.rows.length?'נסו חיפוש אחר, או תקופה ארוכה יותר.':'הרישום מתחיל ביום העלאת הגרסה.'}</div>`;
+  return h+(A.rows.length>=A.n?`<div style="margin-top:14px"><button class="k-btn k-btn-g" onclick="KA.au.n+=300;kRenderMain()">הצגת רשומות נוספות</button></div>`:'')+`<p class="k-note">${kic('info')}מי שסוגר את הדפדפן בלי ללחוץ "יציאה" לא נרשם כהתנתקות. הרשומות נשמרות שנה ואי אפשר לערוך אותן.</p>`; }
+function kUseHTML(){ const A=KA.au, sum={}; let first=''; A.stat.forEach(s=>{ if(!first||s.d<first) first=s.d; ['a','i'].forEach(r=>Object.entries(s[r]||{}).forEach(([k,n])=>{ (sum[k]=sum[k]||{a:0,i:0})[r]+=+n||0; })); });
+  const R=Object.entries(K_PG).filter(([k,p])=>!(A.who==='i'&&p[1])).map(([k,p])=>{ const s=sum[k]||{a:0,i:0}; return {t:p[0],s:p[2]?'בתוך ביקורת':p[1]?'למנהלות בלבד':'',a:s.a,i:s.i,n:A.who==='all'?s.a+s.i:s[A.who]}; }).sort((x,y)=>y.n-x.n), mx=R[0].n, z=R.filter(r=>!r.n).length, lo=R.filter(r=>r.n).pop();
+  if(!mx) return `<div class="k-card k-empty">${kic('hist')}<b>עדיין אין נתונים בתקופה הזו</b>הספירה מתחילה ביום העלאת הגרסה.</div>`;
+  return `<p class="k-sts">הדף שנכנסים אליו הכי הרבה: <b>${R[0].t}</b>, ${R[0].n} כניסות. ${z?(z===1?'לדף אחד לא נכנסו בכלל.':`ל-${z} דפים לא נכנסו בכלל.`):`הכי פחות: <b>${lo.t}</b>, ${lo.n}.`}</p><div class="k-card">${R.map(r=>`<div class="k-str ${r.n?'':'zero'}"><div><b>${r.t}</b><small>${[r.s,A.who==='all'&&r.n?`בקרים ${r.i}, מנהלות ${r.a}`:''].filter(Boolean).join(' · ')}</small></div><div class="bar"><i style="width:${r.n/mx*100}%"></i></div><span class="c">${r.n}</span></div>`).join('')}</div>
+    <p class="k-note">${kic('info')}נספרת כל כניסה לדף. רענון לא נספר. הנתונים הם סיכומים בלבד, בלי שמות.${first?` הנתון הראשון בתקופה: ${kFmtShort(first)}.`:''}</p>`; }
+function kViewAudit(){ const A=KA.au, key=[A.tab,A.per,A.n].join(); if(A.tab!=='act'&&A.busy!==key&&(A.key!==key||Date.now()-A.at>20000)) setTimeout(async()=>{ if(A.tab==='use') await kStatFlush(); kAudLoad(); },0);
+  const seg=(L,cur,f)=>`<div class="k-seg">${L.map(([k,t])=>`<button class="${cur===k?'on':''}" aria-pressed="${cur===k}" onclick="${f(k)}">${t}</button>`).join('')}</div>`, per=`<select class="k-inp" style="width:auto" aria-label="תקופה" onchange="kAudSet({per:+this.value})">${[[1,'היום'],[7,'7 ימים'],[30,'30 ימים'],[K_YEAR,'שנה']].map(([v,t])=>`<option value="${v}" ${A.per===v?'selected':''}>${t}</option>`).join('')}</select>`;
+  return `<div class="k-head"><div><div class="k-eyebrow">ניהול</div><h1>יומן ושימוש</h1></div><div class="k-end"><span class="k-hide-m" data-kbadge>${kBadgeHTML()}</span></div></div><div class="k-content"><div class="k-atabs">${seg([['in','כניסות'],['use','שימוש בדפים'],['act','פעולות']],A.tab,k=>`kAudSet({tab:'${k}'})`)}</div>
+    ${A.tab==='in'?`<div class="k-bar">${seg([['','הכל'],['in','כניסות'],['out','התנתקויות']],A.ev,k=>`kAudSet({ev:'${k}'})`)}${per}<label class="k-srch" style="max-width:360px">${kic('search')}<input value="${kesc(A.q)}" placeholder="חיפוש לפי שם" oninput="KA.au.q=this.value;kAudDraw()"></label></div>`:A.tab==='use'?`<div class="k-bar">${seg([['all','הכל'],['i','בקרים'],['a','מנהלות']],A.who,k=>`kAudSet({who:'${k}'})`)}${per}</div>`:''}
+    <div id="kaudl">${kAudBody()}</div></div>`; }
 
 kBoot();
 
