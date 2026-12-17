@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>מערכת ביקורות הדרכה</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ביקורות">
+<meta name="theme-color" content="#1b2440">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Assistant:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -1188,20 +1194,32 @@ button.k-tile{font-family:'Heebo',sans-serif;text-align:start;cursor:pointer;col
 .k-gi-b .k-tab.on{background:var(--k-c1);color:var(--k-i1);border-color:transparent;box-shadow:none}.k-gi-b .k-tab:hover:not(:disabled):not(.on){background:var(--k-subtle)}
 #kgif{margin-top:12px;padding-top:12px;border-top:1px solid var(--k-border)}#kgif .fw-tabs{margin:0}
 /* סרגל שלבים צף: מופיע כשהסרגל הרגיל יוצא מהמסך */
-.kst-fl{position:sticky;top:0;height:0;z-index:25;visibility:hidden}.kst-fl.on{visibility:visible}
+.kst-fl{position:fixed;top:0;top:env(safe-area-inset-top,0px);height:0;z-index:55;visibility:hidden}.kst-fl.on{visibility:visible}
 .kst-fi{position:absolute;inset-inline:0;top:8px;background:var(--k-card);border:1px solid var(--k-border);border-radius:14px;box-shadow:0 10px 26px -12px rgba(20,27,46,.35);padding:5px 8px}
 .kst-fi .kst-row{gap:4px}.kst-fi .kst{min-height:40px;padding:5px 12px 5px 14px}.kst-fi .kst small{display:none}.kst-fi .kst-ln{min-width:8px}.kst-fi .kst-div{width:1px;align-self:stretch;margin:4px 8px;background:var(--k-border);flex:none}
 .kst-fi .kst.pp.on{background:var(--k-c4);color:var(--k-i4)}.kst-fi .kst.pp.on .kst-n{background:var(--k-i4);color:#fff}html[data-theme=dark] .kst-fi .kst.pp.on .kst-n{color:#0f1526}
 .kst-mini{display:none}
-html:has(.kst-fl){scroll-padding-top:74px}
+html.k-stk{scroll-padding-top:74px}
 @media(max-width:760px){
-  .kst-fl{margin-inline:-6px}.kst-fi{padding:0;top:6px}
+  .kst-fi{padding:0;top:6px}
   .kst-mini{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 12px;background:none;border:0;font:800 15px 'Heebo';color:var(--k-fg);text-align:start;cursor:pointer}
   .kst-mini .kst-n{background:var(--k-i1);color:var(--k-card)}.kst-mini.pp .kst-n{background:var(--k-i4)}.kst-mini>span:nth-child(2){flex:1;min-width:0}.kst-mini small{font-size:13px;font-weight:600;color:var(--k-muted)}.kst-mini>svg{width:18px;height:18px;color:var(--k-muted);transition:transform .18s}
   .kst-fi.open .kst-mini>svg{transform:rotate(180deg)}.kst-fi .kst-row{display:none}.kst-fi.open .kst-row{display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:4px 8px 8px;border-top:1px solid var(--k-border)}
   .kst-fi .kst{min-height:44px;width:100%;justify-content:flex-start;text-align:start}.kst-fi .kst-ln{display:none}.kst-fi .kst-div{width:auto;height:1px;margin:2px 8px}
 }
+/* השלב הנוכחי מודגש, והסרגל קומפקטי יותר */
+.kst-row .kst{font-weight:500}.kst-row .kst.on{font-weight:900}
+@media(max-width:1200px){
+  .kst-bar.kst-g{gap:8px;margin-bottom:12px}.kst-bar.kst-g .kst-grp{padding:6px 8px 7px;border-radius:13px}.kst-bar.kst-g .kst-gl{font-size:12px;gap:6px;padding:0 6px 3px}.kst-bar.kst-g .kst-gl::before{width:7px;height:7px}
+  .kst-bar.kst-g .kst-row{gap:3px;flex-wrap:nowrap}.kst-bar.kst-g .kst{min-height:34px;padding:3px 8px;gap:6px;font-size:13px}.kst-row .kst .kst-n{width:20px;height:20px;font-size:11px}.kst-bar.kst-g .kst-ln{min-width:4px}.kst-bar.kst-g .kst small{font-size:10.5px;line-height:1.1}
+  .kst-fi{padding:3px 6px}.kst-fi .kst{min-height:38px;padding:3px 9px;gap:6px;font-size:13px}.kst-fi .kst-div{margin:4px 5px}
+}
+@media(max-width:760px){.kst-fi{padding:0}.kst-mini{min-height:44px;font-weight:900}.kst-fi .kst{min-height:44px}}
+@media(max-width:700px){.kst-bar.kst-g{gap:6px}.kst-bar.kst-g .kst{flex:0 1 auto;white-space:nowrap;font-size:12.5px;padding:3px 6px;gap:5px}.kst-bar.kst-g .kst-ln{display:block;min-width:2px}.kst-bar.kst-g .insp .kst-row{justify-content:space-between}.kst-bar.kst-g .insp .kst-ln{display:none}}
+@media(max-width:379px){.kst-bar.kst-g .kst{font-size:11.5px;padding:3px 4px;gap:4px}}
 /* דף שלי */
+.k-col h4{padding:0}.k-col h4 button{display:flex;align-items:center;gap:8px;width:100%;min-height:40px;padding:4px 6px;background:none;border:0;border-radius:10px;font:800 15px 'Heebo';color:var(--k-fg);text-align:start;cursor:pointer}.k-col h4 button span{flex:1}.k-col h4 svg{width:18px;height:18px;color:var(--k-muted);transition:transform .18s}.k-col.open h4 svg{transform:rotate(180deg)}.k-col h4 button:hover{background:var(--k-card)}.k-col{padding:10px 14px}.k-col.open{padding-bottom:14px}
+.k-more{justify-content:center;min-height:42px;gap:8px}.k-more small{font-weight:500;color:var(--k-muted)}.k-more svg{width:16px;height:16px}
 .k-t3 small{font-weight:500}.k-col.hit{box-shadow:0 0 0 2px var(--k-blue2)}.k-col{transition:box-shadow .25s}
 /* יומן */
 .k-adr{display:flex;align-items:center;gap:12px;padding:11px 18px;border-top:1px solid var(--k-subtle)}.k-adr .k-un{flex:1;min-width:0}.k-adr .k-un b{display:block;font-size:15px;color:var(--k-fg)}.k-adr .k-un small{font-size:13px;color:var(--k-muted)}.k-adr time{font-size:14px;font-weight:600;color:var(--k-fg2);font-variant-numeric:tabular-nums}
@@ -9080,17 +9098,16 @@ function kMyCard([id,d]){ const m=d.meta||{}, R=kMyRoles(d), st=kStatus(d), j=!R
     <div class="k-kcr">${kic(j?'clock':ed.length?'pen':'eye')}<span>${kesc(lbl)}</span></div>${j||st==='cancel'?'':`<div class="k-kcp"><div class="k-mbar ${p===100?'ok':''}"><i style="width:${p}%"></i></div><span>${p===0?'עוד לא מולאו שאלות':p===100?'כל השאלות מולאו':`מולאו ${p}% מהשאלות`}</span></div>`}
     ${j?kJoinBtn(id,d,true):`<button class="k-btn ${st==='run'?'k-btn-p':'k-btn-g'} k-btn-sm" onclick="kOpen('${id}','${kTargetOf(R)}')">${st==='done'||st==='cancel'?'לצפייה':!ed.length?'לעיבוד ולדו"ח':p?'המשך מילוי':'התחלת הכנה'} ${kic('arrow')}</button>`}</div>`; }
 function kViewMine(){ const me=kMeU(), mine=kSortInsps(Object.entries(KA.insps).filter(([id,d])=>kMyRoles(d).length||kMyJoin(d)));
-  const G={plan:[],run:[],done:[],cancel:[]}; mine.forEach(x=>G[kStatus(x[1])].push(x)); const nx=G.plan.find(([i,d])=>(d.meta||{}).dateFromISO), T=kToday();
+  const G=kMineG(); const nx=G.plan.find(([i,d])=>(d.meta||{}).dateFromISO), T=kToday();
   let line=''; if(KA.inspsReady){ if(nx){ const m=nx[1].meta, n=kDaySpan(T,m.dateFromISO); line=`הביקורת הבאה שלך ${n===1?'מחר':n===2?'מחרתיים':`בעוד ${n} ימים`}: <b>${kesc(m.unit||kInspName(nx[1]))}</b>, ${kRange({dateFromISO:m.dateFromISO})}`; } else line=G.run.length?'אין לך ביקורת נוספת אחרי הביקורת שבביצוע.':'אין לך ביקורת קרובה.'; }
   const head=`<div class="k-head"><div><h1>${kHello()}, ${kesc(kFirst(me.name))}</h1><p class="k-next">${line}</p></div><div class="k-end k-hide-m"><span data-kbadge>${kBadgeHTML()}</span></div></div>`;
   if(!KA.inspsReady) return head+`<div class="k-content"><div class="k-loading"><i></i><p>טוען ביקורות…</p></div></div>`;
   const miss=KA.users[kMe()]&&(!K_GEN[me.gender]||!K_LIC[me.lic])?`<div class="k-banner2">${kic('me')}<div><b>חסרים פרטים עליך</b> · איך לפנות אליך, ואם יש לך רישיון צבאי. זה לוקח חצי דקה.</div><button class="k-btn k-btn-p k-btn-sm" onclick="kPhoneForm()">השלמת הפרטים</button></div>`:'';
   const open=Object.values(KA.insps).filter(kCanJoin).length, find=open&&!kIsAdmin()?`<button class="k-btn k-btn-g k-btn-sm" onclick="kArcGo('miss')">${kic('users')}${open===1?'ביקורת אחת מחפשת בקרים':`${open} ביקורות מחפשות בקרים`}</button>`:'';
   if(!mine.length) return head+`<div class="k-content k-mc">${miss}<div class="k-card k-empty">${kic('inbox')}<b>${kIsAdmin()?'אין לך ביקורות משובצות':'עוד לא שובצת לביקורת'}</b>${kIsAdmin()?'כאן יופיעו ביקורות שבהן שובצת כבקר/ית או כמפקד/ת הביקורת.':'כשישבצו אותך לביקורת, היא תופיע כאן.'}<div style="margin-top:16px">${find||`<button class="k-btn k-btn-g" onclick="kGo('archive')">${kic('arch')}למאגר הביקורות</button>`}</div></div></div>`;
-  const col=(k,t,e)=>`<section class="k-col ${k}"><h4><i></i>${t}</h4>${G[k].map(kMyCard).join('')||`<p class="k-cole">${e}</p>`}</section>`;
   return head+`<div class="k-content k-mc">${miss}<div class="k-tiles k-t3">${kMineTile('plan',G.plan.length,'מתוכננות','עוד לא התחילו')}${kMineTile('run',G.run.length,'בביצוע','לפי תאריכי הביקורת')}${kMineTile('done',G.done.length,'הסתיימו','מאז ומתמיד')}</div>
-    ${find?`<div class="k-bar">${find}</div>`:''}<div class="k-kan">${col('plan','מתוכננות','אין ביקורות מתוכננות')}${col('run','בביצוע','אין ביקורת בביצוע')}${col('done','הסתיימו','עוד לא הסתיימו ביקורות')}</div>
-    ${G.cancel.length?`<details style="margin-top:16px"><summary class="k-muted" style="cursor:pointer;font-weight:600;font-size:14px">ביקורות שבוטלו (${G.cancel.length})</summary><div class="k-kan" style="margin-top:10px">${G.cancel.map(kMyCard).join('')}</div></details>`:''}
+    ${find?`<div class="k-bar">${find}</div>`:''}<div class="k-kan">${['plan','run','done'].map(k=>kMineColHTML(k,G[k])).join('')}</div>
+    ${G.cancel.length?`<details style="margin-top:16px"><summary class="k-muted" style="cursor:pointer;font-weight:600;font-size:14px">ביקורות שבוטלו (${G.cancel.length})</summary><div class="k-kan" id="kmcan" style="margin-top:10px">${kMineItems('cancel',G.cancel)}</div></details>`:''}
     <p class="k-note">${kic('lock')}בכל ביקורת אפשר לצפות בכל הענפים. לערוך אפשר רק את הענף שלך.</p></div>`; }
 
 /* =====================================================================
@@ -9206,17 +9223,30 @@ function kGiSync(){ const p=document.getElementById('kgi'); if(!p) return; const
 const kGiHTML=()=>`<section class="k-gi ${kGiOpen()?'open':''}" id="kgi"><div class="k-gi-h"><h1><button class="k-gi-t" onclick="kGiTog()" aria-expanded="${kGiOpen()}" aria-controls="kgib"><span class="k-gi-l">מידע כללי</span><span id="kwstitle">טוען…</span><span id="kgiw"></span>${kic('down')}</button></h1><div class="k-end k-hide-m"><span data-kbadge>${kBadgeHTML()}</span></div></div>
     <div class="k-gi-b" id="kgib"><div class="k-eyebrow" id="kwseye"></div><nav class="k-ws-tabs" id="nav"></nav><div class="k-ws-sub" id="crumb"></div><div id="kgif"></div></div></section>`;
 /* בחירת המסגרת עוברת מהמסך אל תוך "מידע כללי" */
-const _wRender=render; render=function(){ _wRender.apply(this,arguments); const v=document.getElementById('view'), s=document.getElementById('kgif'); if(!v||!s||!S||!KA.ws.ready) return; const t=v.querySelector('.fw-tabs'); s.replaceChildren(...(t?[t]:[])); kGiSync(); kStkSync(); kStatHit(); };
+const _wRender=render; render=function(){ _wRender.apply(this,arguments); const v=document.getElementById('view'), s=document.getElementById('kgif'); if(!v||!s||!S||!KA.ws.ready) return; const t=v.querySelector('.fw-tabs'); s.replaceChildren(...(t?[t]:[])); kGiSync(); kStkMount(); kStkSync(); kStatHit(); };
 
 function kStkHTML(B,cur){ const pp=cur<=2, C=B.map((h,i)=>i<2?h.replace('class="kst ','class="kst pp '):h), ln='<i class="kst-ln"></i>';
   return `<div class="kst-fl"><div class="kst-fi"><button class="kst-mini ${pp?'pp':''}" aria-expanded="false" onclick="kStkTog(this)"><span class="kst-n">${cur}</span><span>${K_STEPS[cur-1]} <small>· שלב ${cur} מתוך 5</small></span>${kic('down')}</button><div class="kst-row">${C[0]}${ln}${C[1]}<i class="kst-div"></i>${C[2]}${ln}${C[3]}${ln}${C[4]}</div></div></div>`; }
 function kStkTog(b,off){ const f=b.closest('.kst-fi'), o=off?false:!f.classList.contains('open'); f.classList.toggle('open',o); b.setAttribute('aria-expanded',o); }
-function kStkSync(){ const f=document.querySelector('.kst-fl'), b=document.querySelector('.kst-bar'); if(!f||!b) return; const on=b.getBoundingClientRect().bottom<58; if(f.classList.contains('on')!==on){ f.classList.toggle('on',on); if(!on) kStkTog(f.querySelector('.kst-mini'),true); } }
-addEventListener('scroll',kStkSync,{passive:true}); addEventListener('resize',kStkSync);
+/* הסרגל הצף יושב ישירות על המסך (fixed) ולא בתוך הדף, כדי שיעבוד אותו דבר בכל דפדפן וטאבלט */
+function kStkMount(){ const n=document.querySelector('#view .kst-fl'), o=document.getElementById('kstfl'); if(o) o.remove(); if(n){ n.id='kstfl'; document.body.appendChild(n); } document.documentElement.classList.toggle('k-stk',!!n); }
+function kStkSync(){ const f=document.getElementById('kstfl'); if(!f) return; const b=document.querySelector('#view .kst-bar'); if(!b){ f.remove(); document.documentElement.classList.remove('k-stk'); return; }
+  const r=b.getBoundingClientRect(), on=innerWidth<=760?r.bottom<54:r.top<6; if(on){ f.style.left=r.left+'px'; f.style.width=r.width+'px'; } if(f.classList.contains('on')!==on){ f.classList.toggle('on',on); if(!on) kStkTog(f.querySelector('.kst-mini'),true); } }
+['scroll','touchmove','resize','orientationchange'].forEach(n=>addEventListener(n,kStkSync,{passive:true})); if(window.visualViewport) visualViewport.addEventListener('resize',kStkSync);
 document.addEventListener('pointerdown',e=>{ const o=document.querySelector('.kst-fi.open'); if(o&&!o.contains(e.target)) kStkTog(o.querySelector('.kst-mini'),true); });
 
 /* ---- דף "שלי": לחיצה על ריבוע מובילה לטור שלו ---- */
-function kMineCol(k){ const c=document.querySelector('.k-col.'+k); if(!c) return; c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<640?'start':'nearest'}); c.classList.add('hit'); setTimeout(()=>c.classList.remove('hit'),1600); }
+/* כל טור נפתח ונסגר, ומציג 5 ביקורות בכל פעם */
+const K_MN=5, K_MCT={plan:['מתוכננות','אין ביקורות מתוכננות'],run:['בביצוע','אין ביקורת בביצוע'],done:['הסתיימו','עוד לא הסתיימו ביקורות'],cancel:['','']}; KA.mc={};
+function kMcOpen(k){ let o=KA.mco; if(!o){ o={}; try{ o=JSON.parse(localStorage.getItem('kMc'))||{}; }catch(e){} KA.mco=o; } return k in o?!!o[k]:k!=='done'||innerWidth>=900; }
+function kMcSet(k,v){ kMcOpen(k); KA.mco[k]=v?1:0; try{ localStorage.setItem('kMc',JSON.stringify(KA.mco)); }catch(e){} }
+function kMineG(){ const G={plan:[],run:[],done:[],cancel:[]}; kSortInsps(Object.entries(KA.insps).filter(([id,d])=>kMyRoles(d).length||kMyJoin(d))).forEach(x=>G[kStatus(x[1])].push(x)); G.run.reverse(); return G; }
+function kMineItems(k,L){ const n=KA.mc[k]||K_MN, left=L.length-n; return L.slice(0,n).map(kMyCard).join('')+(left>0?`<button class="k-btn k-btn-g k-btn-sm k-more" onclick="kMineMore('${k}')">${left===1?'הצגת ביקורת נוספת':`הצגת ${Math.min(left,K_MN)} נוספות`}${left>K_MN?`<small>מתוך ${left} שנשארו</small>`:''}${kic('down')}</button>`:''); }
+function kMineColHTML(k,L){ const o=kMcOpen(k), [t,e]=K_MCT[k]; return `<section class="k-col ${k} ${o?'open':''}"><h4><button onclick="kMineTog('${k}')" aria-expanded="${o}"><i></i><span>${t}</span>${kic('down')}</button></h4>${o?(kMineItems(k,L)||`<p class="k-cole">${e}</p>`):''}</section>`; }
+function kMineDraw(k){ const L=kMineG()[k], c=document.querySelector(k==='cancel'?'#kmcan':'.k-col.'+k); if(!c) return; if(k==='cancel') c.innerHTML=kMineItems(k,L); else c.outerHTML=kMineColHTML(k,L); }
+function kMineTog(k,v){ kMcSet(k,v===undefined?!kMcOpen(k):v); KA.mc[k]=K_MN; kMineDraw(k); const b=document.querySelector('.k-col.'+k+' h4 button'); if(b) b.focus({preventScroll:true}); }
+function kMineMore(k){ const was=KA.mc[k]||K_MN; KA.mc[k]=was+K_MN; kMineDraw(k); const x=document.querySelectorAll((k==='cancel'?'#kmcan':'.k-col.'+k)+' .k-kc .k-btn')[was]; if(x) x.focus({preventScroll:true}); }
+function kMineCol(k){ if(!kMcOpen(k)) kMineTog(k,true); const c=document.querySelector('.k-col.'+k); if(!c) return; c.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:innerWidth<640?'start':'nearest'}); c.classList.add('hit'); setTimeout(()=>c.classList.remove('hit'),1600); }
 const kMineTile=(k,n,t,s)=>`<button class="k-card k-tile ${k} ${n?'':'zero'}" onclick="kMineCol('${k}')"><b>${n}</b><div><span>${t}</span><small>${s}</small></div></button>`;
 
 /* =====================================================================
@@ -9239,7 +9269,7 @@ function kStatHit(){ if(!KA.user||KI.lock) return; const ws=KA.route.v==='ws'; i
 function kStatFlush(){ clearTimeout(KST.t); const K=Object.keys(KST.buf); if(!K.length||!KA.user||!navigator.onLine) return Promise.resolve(); const b=KST.buf, o={}; KST.buf={}; K.forEach(k=>{ o[k]=kFV().increment(b[k]); }); const d=kToday();
   return kCol('stat').doc(d).set({d,[kIsAdmin()?'a':'i']:o},{merge:true}).catch(e=>console.warn('[stat]',e&&e.code)); }
 document.addEventListener('visibilitychange',()=>{ if(document.hidden) kStatFlush(); }); addEventListener('online',()=>kStatFlush());
-const _wKRender=kRender; kRender=function(){ _wKRender.apply(this,arguments); kStatHit(); };
+const _wKRender=kRender; kRender=function(){ _wKRender.apply(this,arguments); if(KA.route.v!=='ws'||!KA.ws.ready) kStkMount(); kStatHit(); };
 
 KA.au={tab:'in',per:30,q:'',ev:'',n:300,rows:null,stat:null,at:0,err:'',who:'all'};
 const K_AUW={self:'יציאה ביוזמת המשתמש',idle:'שעה בלי שימוש',gone:'המשתמש הוסר מהמערכת',pw:'הסיסמה אופסה',role:'ההרשאה השתנתה',keep:'המכשיר כבר היה מחובר',pwin:'עם סיסמה'};
@@ -9272,6 +9302,10 @@ function kViewAudit(){ const A=KA.au, key=[A.tab,A.per,A.n].join(); if(A.tab!=='
   return `<div class="k-head"><div><div class="k-eyebrow">ניהול</div><h1>יומן ושימוש</h1></div><div class="k-end"><span class="k-hide-m" data-kbadge>${kBadgeHTML()}</span></div></div><div class="k-content"><div class="k-atabs">${seg([['in','כניסות'],['use','שימוש בדפים'],['act','פעולות']],A.tab,k=>`kAudSet({tab:'${k}'})`)}</div>
     ${A.tab==='in'?`<div class="k-bar">${seg([['','הכל'],['in','כניסות'],['out','התנתקויות']],A.ev,k=>`kAudSet({ev:'${k}'})`)}${per}<label class="k-srch" style="max-width:360px">${kic('search')}<input value="${kesc(A.q)}" placeholder="חיפוש לפי שם" oninput="KA.au.q=this.value;kAudDraw()"></label></div>`:A.tab==='use'?`<div class="k-bar">${seg([['all','הכל'],['i','בקרים'],['a','מנהלות']],A.who,k=>`kAudSet({who:'${k}'})`)}${per}</div>`:''}
     <div id="kaudl">${kAudBody()}</div></div>`; }
+
+/* כשהמערכת מותקנת כאפליקציה אין כפתור רענון של הדפדפן, ולכן מוסיפים אחד לתפריט האישי */
+const kIsApp=()=>matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+const _wMenu=kMeMenu; kMeMenu=function(el){ _wMenu(el); if(!kIsApp()) return; const p=document.querySelector('.k-pop'), o=p&&[...p.querySelectorAll('.k-mi')].pop(); if(!o) return; o.insertAdjacentHTML('beforebegin',`<button class="k-mi" onclick="try{kFlush()}catch(e){} location.reload()">${kic('restore')}רענון המערכת</button>`); kPopPlace(el); };
 
 kBoot();
 
